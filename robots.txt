@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# 네이버 서치어드바이저(Yeti), 다음, 구글 등 모든 검색 로봇 허용
+Sitemap: https://ji891711-netizen.github.io/babidollhouse/sitemap.xml

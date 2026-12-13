@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://ji891711-netizen.github.io/babidollhouse/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://ji891711-netizen.github.io/babidollhouse/images/og-cover.jpg</image:loc>
+      <image:title>바비돌하우스 미니어처 작품</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ji891711-netizen.github.io/babidollhouse/images/sign.jpg</image:loc>
+      <image:title>바비돌하우스 공방 간판 (since 2006)</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ji891711-netizen.github.io/babidollhouse/images/award_2021.jpg</image:loc>
+      <image:title>제51회 제주특별자치도 공예품 공모전 상장 (2021)</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ji891711-netizen.github.io/babidollhouse/images/archive_2011.jpg</image:loc>
+      <image:title>2011년 바비돌하우스 홈페이지 기록</image:title>
+    </image:image>
+  </url>
+</urlset>

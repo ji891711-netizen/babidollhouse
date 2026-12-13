@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="바비돌하우스">
+  <rect width="64" height="64" rx="14" fill="#55684b"/>
+  <path d="M32 14 L50 28.5 L46.4 28.5 L46.4 48 L17.6 48 L17.6 28.5 L14 28.5 Z" fill="#faf6f0"/>
+  <rect x="27.5" y="33" width="9" height="15" rx="1.6" fill="#b86646"/>
+  <rect x="21.5" y="32" width="4.4" height="4.4" rx="1" fill="#55684b"/>
+  <rect x="38.1" y="32" width="4.4" height="4.4" rx="1" fill="#55684b"/>
+</svg>
