@@ -619,6 +619,80 @@
       border-radius: 999px;
       cursor: pointer;
     }
+
+    /* Gallery filters / category */
+    .gallery-filters {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .filter-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+      min-width: 30px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      line-height: 1.3;
+    }
+
+    .filter-btn b {
+      font-weight: 700;
+      opacity: 0.7;
+      margin-left: 2px;
+    }
+
+    .filter-btn.active {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #fff;
+    }
+
+    .filter-btn.active b {
+      opacity: 0.9;
+    }
+
+    .gallery-status {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .photo-card.hidden {
+      display: none;
+    }
+
+    .photo-cat {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--sage);
+      margin-top: 3px;
+    }
+
+    .photo-box.tall {
+      aspect-ratio: 9 / 16;
+    }
   </style>
 </head>
 <body>
@@ -687,104 +761,413 @@
     <section class="section" data-section="gallery">
       <div class="sec-head">
         <h2>작품 · 공모전 갤러리</h2>
-        <span class="sec-sub">발굴된 아카이브에서 모은 대표 기록 24점</span>
+        <span class="sec-sub">대표 작품과 새로 정리한 공유 앨범 · 총 <span id="galleryTotal">95</span>점</span>
+      </div>
+      <div class="gallery-filters" aria-label="갤러리 분류">
+        <div class="filter-row" data-filter-group="cat">
+          <span class="filter-label">분류</span>
+          <button class="filter-btn active" data-cat-filter="all">전체 <b>95</b></button>
+          <button class="filter-btn" data-cat-filter="미니어처·돌하우스">미니어처·돌하우스 <b>57</b></button>
+          <button class="filter-btn" data-cat-filter="자개·옻칠">자개·옻칠 <b>15</b></button>
+          <button class="filter-btn" data-cat-filter="공예교실·활동">공예교실·활동 <b>9</b></button>
+          <button class="filter-btn" data-cat-filter="과천로봇체험관">과천로봇체험관 <b>4</b></button>
+          <button class="filter-btn" data-cat-filter="수상·기록">수상·기록 <b>7</b></button>
+          <button class="filter-btn" data-cat-filter="공방·간판">공방·간판 <b>3</b></button>
+        </div>
+        <div class="filter-row" data-filter-group="year">
+          <span class="filter-label">연도</span>
+          <button class="filter-btn active" data-yr-filter="all">전체 <b>95</b></button>
+          <button class="filter-btn" data-yr-filter="2024">2024 <b>5</b></button>
+          <button class="filter-btn" data-yr-filter="2021">2021 <b>7</b></button>
+          <button class="filter-btn" data-yr-filter="2020">2020 <b>1</b></button>
+          <button class="filter-btn" data-yr-filter="2015">2015 <b>4</b></button>
+          <button class="filter-btn" data-yr-filter="2014">2014 <b>7</b></button>
+          <button class="filter-btn" data-yr-filter="2013">2013 <b>8</b></button>
+          <button class="filter-btn" data-yr-filter="2012">2012 <b>56</b></button>
+          <button class="filter-btn" data-yr-filter="pre2010">2009년 이전 <b>6</b></button>
+        </div>
+        <div class="gallery-status" id="galleryStatus">전체 95점</div>
       </div>
       <div class="gallery-grid">
-        <div class="photo-card" data-full="images/award_feeling_of_life_full.jpg" data-cap="2024 제54회 대한민국공예품대전(제주) 장려상 수상작 「삶의 느림」 (정지연 작가 · 목재, 삼베, 옻칠, 교칠 기법)">
-          <div class="photo-box"><img src="images/award_feeling_of_life_crop.jpg" alt="2024 장려상 수상작 삶의 느림" /></div>
+        <div class="photo-card" data-cat="수상·기록" data-year="2024" data-full="images/award_feeling_of_life_full.jpg" data-cap="2024 제54회 대한민국공예품대전(제주) 장려상 수상작 「삶의 느림」 (정지연 작가 · 목재, 삼베, 옻칠, 교칠 기법)">
+          <div class="photo-box"><img src="images/award_feeling_of_life_crop.jpg" alt="2024 장려상 수상작 삶의 느림" loading="lazy" decoding="async" /></div>
           <div class="photo-info"><div class="photo-title">삶의 느림 (목칠 서랍장)</div><div class="photo-year">2024 공모전 장려상</div></div>
         </div>
-        <div class="photo-card" data-full="images/award_feeling_of_life_full.jpg" data-cap="「삶의 느림」 디테일 — 생옻칠, 전면 베싸기 및 사포 작업 후 교칠 기법 마무리">
-          <div class="photo-box"><img src="images/award_feeling_of_life_2.jpg" alt="삶의 느림 디테일 컷" /></div>
+        <div class="photo-card" data-cat="수상·기록" data-year="2024" data-full="images/award_feeling_of_life_full.jpg" data-cap="「삶의 느림」 디테일 — 생옻칠, 전면 베싸기 및 사포 작업 후 교칠 기법 마무리">
+          <div class="photo-box"><img src="images/award_feeling_of_life_2.jpg" alt="삶의 느림 디테일 컷" loading="lazy" decoding="async" /></div>
           <div class="photo-info"><div class="photo-title">삶의 느림 (디테일)</div><div class="photo-year">교칠 기법 · 옻칠</div></div>
         </div>
-        <div class="photo-card" data-full="images/work_mother_of_pearl.jpg" data-cap="나전칠기 자개 프레임과 검은 옻칠 앤틱 화장대 미니어처 액자">
-          <div class="photo-box"><img src="images/work_mother_of_pearl.jpg" alt="나전칠기 화장대 액자" /></div>
+        <div class="photo-card" data-cat="자개·옻칠" data-year="" data-full="images/work_mother_of_pearl.jpg" data-cap="나전칠기 자개 프레임과 검은 옻칠 앤틱 화장대 미니어처 액자">
+          <div class="photo-box"><img src="images/work_mother_of_pearl.jpg" alt="나전칠기 화장대 액자" loading="lazy" decoding="async" /></div>
           <div class="photo-info"><div class="photo-title">나전칠기 화장대 액자</div><div class="photo-year">자개 · 미니어처</div></div>
         </div>
-        <div class="photo-card" data-full="images/work_frame_kitchen_2024.jpg" data-cap="은빛·금빛 프레임 속 미니어처 주방 세트와 원목 진열장">
-          <div class="photo-box"><img src="images/work_frame_kitchen_2024.jpg" alt="액자형 주방 미니어처" /></div>
+        <div class="photo-card" data-cat="미니어처·돌하우스" data-year="2024" data-full="images/work_frame_kitchen_2024.jpg" data-cap="은빛·금빛 프레임 속 미니어처 주방 세트와 원목 진열장">
+          <div class="photo-box"><img src="images/work_frame_kitchen_2024.jpg" alt="액자형 주방 미니어처" loading="lazy" decoding="async" /></div>
           <div class="photo-info"><div class="photo-title">액자형 주방 미니어처</div><div class="photo-year">2024 공방 전시</div></div>
         </div>
-        <div class="photo-card" data-full="images/work_wood_display_2024.jpg" data-cap="플라워·아이스크림 마차와 전통 옻칠 서랍장 미니어처 진열">
-          <div class="photo-box"><img src="images/work_wood_display_2024.jpg" alt="미니어처·전통함 진열" /></div>
+        <div class="photo-card" data-cat="미니어처·돌하우스" data-year="2024" data-full="images/work_wood_display_2024.jpg" data-cap="플라워·아이스크림 마차와 전통 옻칠 서랍장 미니어처 진열">
+          <div class="photo-box"><img src="images/work_wood_display_2024.jpg" alt="미니어처·전통함 진열" loading="lazy" decoding="async" /></div>
           <div class="photo-info"><div class="photo-title">미니어처·전통함 진열</div><div class="photo-year">2024 공방 진열장</div></div>
         </div>
-        <div class="photo-card" data-full="images/work_shelf_2024.jpg" data-cap="돌하우스 하우스 작품부터 전통 함·자개 소품까지 모은 공방 선반">
-          <div class="photo-box"><img src="images/work_shelf_2024.jpg" alt="바비돌하우스 작품 선반" /></div>
+        <div class="photo-card" data-cat="미니어처·돌하우스" data-year="2024" data-full="images/work_shelf_2024.jpg" data-cap="돌하우스 하우스 작품부터 전통 함·자개 소품까지 모은 공방 선반">
+          <div class="photo-box"><img src="images/work_shelf_2024.jpg" alt="바비돌하우스 작품 선반" loading="lazy" decoding="async" /></div>
           <div class="photo-info"><div class="photo-title">바비돌하우스 작품 선반</div><div class="photo-year">2024 공방 아카이브</div></div>
         </div>
-        <div class="photo-card" data-full="images/sign.jpg" data-cap="BABI Doll House since 2006 공방 간판">
-          <div class="photo-box"><img src="images/sign.jpg" alt="바비돌하우스 간판" /></div>
+        <div class="photo-card" data-cat="공방·간판" data-year="2006" data-full="images/sign.jpg" data-cap="BABI Doll House since 2006 공방 간판">
+          <div class="photo-box"><img src="images/sign.jpg" alt="바비돌하우스 간판" loading="lazy" decoding="async" /></div>
           <div class="photo-info"><div class="photo-title">BABI Doll House 간판</div><div class="photo-year">since 2006</div></div>
         </div>
-        <div class="photo-card" data-full="images/work2.jpg" data-cap="미니어처 주방·인테리어 작품">
-          <div class="photo-box"><img src="images/work2.jpg" alt="미니어처 작품 2" /></div>
+        <div class="photo-card" data-cat="미니어처·돌하우스" data-year="2015" data-full="images/work2.jpg" data-cap="미니어처 주방·인테리어 작품">
+          <div class="photo-box"><img src="images/work2.jpg" alt="미니어처 작품 2" loading="lazy" decoding="async" /></div>
           <div class="photo-info"><div class="photo-title">미니어처 인테리어</div><div class="photo-year">2015 공방 작품</div></div>
         </div>
-        <div class="photo-card" data-full="images/work3.jpg" data-cap="미니어처 주방 세트 디테일">
-          <div class="photo-box"><img src="images/work3.jpg" alt="미니어처 작품 3" /></div>
+        <div class="photo-card" data-cat="미니어처·돌하우스" data-year="2015" data-full="images/work3.jpg" data-cap="미니어처 주방 세트 디테일">
+          <div class="photo-box"><img src="images/work3.jpg" alt="미니어처 작품 3" loading="lazy" decoding="async" /></div>
           <div class="photo-info"><div class="photo-title">주방 세트 미니어처</div><div class="photo-year">2015 공방 작품</div></div>
         </div>
-        <div class="photo-card" data-full="images/award_2021.jpg" data-cap="제51회 제주특별자치도 공예품 공모전 상장 (제70호)">
-          <div class="photo-box"><img src="images/award_2021.jpg" alt="제51회 제주 공예품 공모전 상장" /></div>
+        <div class="photo-card" data-cat="수상·기록" data-year="2021" data-full="images/award_2021.jpg" data-cap="제51회 제주특별자치도 공예품 공모전 상장 (제70호)">
+          <div class="photo-box"><img src="images/award_2021.jpg" alt="제51회 제주 공예품 공모전 상장" loading="lazy" decoding="async" /></div>
           <div class="photo-info"><div class="photo-title">제주 공예품 공모전 상장</div><div class="photo-year">2021.07 수상</div></div>
         </div>
-        <div class="photo-card" data-full="images/book_2007.jpg" data-cap="2007 서울공예상공모전 수상제품 편람">
-          <div class="photo-box"><img src="images/book_2007.jpg" alt="2007 서울공예상공모전 도록" /></div>
+        <div class="photo-card" data-cat="수상·기록" data-year="2007" data-full="images/book_2007.jpg" data-cap="2007 서울공예상공모전 수상제품 편람">
+          <div class="photo-box"><img src="images/book_2007.jpg" alt="2007 서울공예상공모전 도록" loading="lazy" decoding="async" /></div>
           <div class="photo-info"><div class="photo-title">서울공예상공모전 편람</div><div class="photo-year">2007 입선</div></div>
         </div>
-        <div class="photo-card" data-full="images/ceremony_2007.jpg" data-cap="2007 서울공예상 공모전 시상식 단체사진">
-          <div class="photo-box"><img src="images/ceremony_2007.jpg" alt="2007 시상식" /></div>
+        <div class="photo-card" data-cat="수상·기록" data-year="2007" data-full="images/ceremony_2007.jpg" data-cap="2007 서울공예상 공모전 시상식 단체사진">
+          <div class="photo-box"><img src="images/ceremony_2007.jpg" alt="2007 시상식" loading="lazy" decoding="async" /></div>
           <div class="photo-info"><div class="photo-title">서울공예상 시상식</div><div class="photo-year">2007.08.16</div></div>
         </div>
-        <div class="photo-card" data-full="images/laneige_2009.jpg" data-cap="라네즈 신상품 출시 기념 미니어처 챔버 제작">
-          <div class="photo-box"><img src="images/laneige_2009.jpg" alt="라네즈 미니어처" /></div>
+        <div class="photo-card" data-cat="미니어처·돌하우스" data-year="2009" data-full="images/laneige_2009.jpg" data-cap="라네즈 신상품 출시 기념 미니어처 챔버 제작">
+          <div class="photo-box"><img src="images/laneige_2009.jpg" alt="라네즈 미니어처" loading="lazy" decoding="async" /></div>
           <div class="photo-info"><div class="photo-title">라네즈 출시 기념 제작</div><div class="photo-year">2009.10</div></div>
         </div>
-        <div class="photo-card" data-full="images/poster_2020.jpg" data-cap="제50회 제주특별자치도 공예품 공모전 포스터">
-          <div class="photo-box"><img src="images/poster_2020.jpg" alt="제50회 제주 공예품 공모전 포스터" /></div>
+        <div class="photo-card" data-cat="수상·기록" data-year="2020" data-full="images/poster_2020.jpg" data-cap="제50회 제주특별자치도 공예품 공모전 포스터">
+          <div class="photo-box"><img src="images/poster_2020.jpg" alt="제50회 제주 공예품 공모전 포스터" loading="lazy" decoding="async" /></div>
           <div class="photo-info"><div class="photo-title">제50회 제주 공예품 공모전</div><div class="photo-year">2020</div></div>
         </div>
-        <div class="photo-card" data-full="images/work4.jpg" data-cap="미니어처 소품·가구 제작">
-          <div class="photo-box"><img src="images/work4.jpg" alt="미니어처 작품 4" /></div>
+        <div class="photo-card" data-cat="미니어처·돌하우스" data-year="2015" data-full="images/work4.jpg" data-cap="미니어처 소품·가구 제작">
+          <div class="photo-box"><img src="images/work4.jpg" alt="미니어처 작품 4" loading="lazy" decoding="async" /></div>
           <div class="photo-info"><div class="photo-title">미니어처 가구 작품</div><div class="photo-year">2015 공방 작품</div></div>
         </div>
-        <div class="photo-card" data-full="images/work_mini_props_2012.jpg" data-cap="미니어처 소품 콜라주 — 케이크·마카롱·꽃다발부터 미니 가구까지 한 화면에 모은 2012년 소품들">
-          <div class="photo-box fit"><img src="images/work_mini_props_2012.jpg" alt="미니어처 소품 콜라주" /></div>
+        <div class="photo-card" data-cat="미니어처·돌하우스" data-year="2012" data-full="images/work_mini_props_2012.jpg" data-cap="미니어처 소품 콜라주 — 케이크·마카롱·꽃다발부터 미니 가구까지 한 화면에 모은 2012년 소품들">
+          <div class="photo-box fit"><img src="images/work_mini_props_2012.jpg" alt="미니어처 소품 콜라주" loading="lazy" decoding="async" /></div>
           <div class="photo-info"><div class="photo-title">미니어처 소품 콜라주</div><div class="photo-year">2012.07.25</div></div>
         </div>
-        <div class="photo-card" data-full="images/work_wedding_garden_2012.jpg" data-cap="주문제작 「웨딩 정원」 — 흰 격자 아치와 화환, 웨딩 케이크 테이블로 꾸민 미니어처 정원">
-          <div class="photo-box"><img src="images/work_wedding_garden_2012.jpg" alt="웨딩 정원 주문제작" /></div>
+        <div class="photo-card" data-cat="미니어처·돌하우스" data-year="2012" data-full="images/work_wedding_garden_2012.jpg" data-cap="주문제작 「웨딩 정원」 — 흰 격자 아치와 화환, 웨딩 케이크 테이블로 꾸민 미니어처 정원">
+          <div class="photo-box"><img src="images/work_wedding_garden_2012.jpg" alt="웨딩 정원 주문제작" loading="lazy" decoding="async" /></div>
           <div class="photo-info"><div class="photo-title">「웨딩 정원」 주문제작</div><div class="photo-year">2012.08.04</div></div>
         </div>
-        <div class="photo-card" data-full="images/work_cake_flower_2012.jpg" data-cap="미니어처 케이크와 꽃 오브제 — 레이스 위에 올린 티어 케이크·부케·꽃다발">
-          <div class="photo-box fit"><img src="images/work_cake_flower_2012.jpg" alt="미니어처 케이크와 꽃 오브제" /></div>
+        <div class="photo-card" data-cat="미니어처·돌하우스" data-year="2012" data-full="images/work_cake_flower_2012.jpg" data-cap="미니어처 케이크와 꽃 오브제 — 레이스 위에 올린 티어 케이크·부케·꽃다발">
+          <div class="photo-box fit"><img src="images/work_cake_flower_2012.jpg" alt="미니어처 케이크와 꽃 오브제" loading="lazy" decoding="async" /></div>
           <div class="photo-info"><div class="photo-title">케이크·꽃 오브제</div><div class="photo-year">2012.10.30</div></div>
         </div>
-        <div class="photo-card" data-full="images/work_fireplace_house_2012.jpg" data-cap="미니어처 하우스 — 아치 문과 굴뚝, 창가 꽃밭으로 꾸민 목조 주택">
-          <div class="photo-box fit"><img src="images/work_fireplace_house_2012.jpg" alt="벽난로·아치 창 미니어처 하우스" /></div>
+        <div class="photo-card" data-cat="미니어처·돌하우스" data-year="2012" data-full="images/work_fireplace_house_2012.jpg" data-cap="미니어처 하우스 — 아치 문과 굴뚝, 창가 꽃밭으로 꾸민 목조 주택">
+          <div class="photo-box fit"><img src="images/work_fireplace_house_2012.jpg" alt="벽난로·아치 창 미니어처 하우스" loading="lazy" decoding="async" /></div>
           <div class="photo-info"><div class="photo-title">벽난로·아치 창 하우스</div><div class="photo-year">2012.11.27</div></div>
         </div>
-        <div class="photo-card" data-full="images/work_xmas_scene_2012.jpg" data-cap="미니어처 크리스마스 연출 — 빨간 소파와 트리, 선물 상자로 꾸민 겨울 거실">
-          <div class="photo-box fit"><img src="images/work_xmas_scene_2012.jpg" alt="미니어처 크리스마스 연출" /></div>
+        <div class="photo-card" data-cat="미니어처·돌하우스" data-year="2012" data-full="images/work_xmas_scene_2012.jpg" data-cap="미니어처 크리스마스 연출 — 빨간 소파와 트리, 선물 상자로 꾸민 겨울 거실">
+          <div class="photo-box fit"><img src="images/work_xmas_scene_2012.jpg" alt="미니어처 크리스마스 연출" loading="lazy" decoding="async" /></div>
           <div class="photo-info"><div class="photo-title">크리스마스 연출</div><div class="photo-year">2012.12.08</div></div>
         </div>
-        <div class="photo-card" data-full="images/work_bakery_display_2012.jpg" data-cap="미니 제과점 진열 제작 장면 — 앤틱 액자 안에 케이크 진열대를 짓는 중">
-          <div class="photo-box fit"><img src="images/work_bakery_display_2012.jpg" alt="미니 제과점 진열 제작 장면" /></div>
+        <div class="photo-card" data-cat="미니어처·돌하우스" data-year="2012" data-full="images/work_bakery_display_2012.jpg" data-cap="미니 제과점 진열 제작 장면 — 앤틱 액자 안에 케이크 진열대를 짓는 중">
+          <div class="photo-box fit"><img src="images/work_bakery_display_2012.jpg" alt="미니 제과점 진열 제작 장면" loading="lazy" decoding="async" /></div>
           <div class="photo-info"><div class="photo-title">제과점 진열 제작</div><div class="photo-year">2012.12.20</div></div>
         </div>
-        <div class="photo-card" data-full="images/logo_babi_doll_house.jpg" data-cap="BABI Doll House 공방 로고 — 산 능선과 손글씨 로고가 들어간 공방 스티커">
-          <div class="photo-box fit"><img src="images/logo_babi_doll_house.jpg" alt="BABI Doll House 로고" /></div>
+        <div class="photo-card" data-cat="공방·간판" data-year="2013" data-full="images/logo_babi_doll_house.jpg" data-cap="BABI Doll House 공방 로고 — 산 능선과 손글씨 로고가 들어간 공방 스티커">
+          <div class="photo-box fit"><img src="images/logo_babi_doll_house.jpg" alt="BABI Doll House 로고" loading="lazy" decoding="async" /></div>
           <div class="photo-info"><div class="photo-title">BABI Doll House 로고</div><div class="photo-year">2013.02.27</div></div>
         </div>
-        <div class="photo-card" data-full="images/work_harbor_village_2014.jpg" data-cap="미니어처 항구 마을 — 눈 내린 밤, 불 밝힌 집들과 정박한 어선">
-          <div class="photo-box fit"><img src="images/work_harbor_village_2014.jpg" alt="미니어처 항구 마을" /></div>
+        <div class="photo-card" data-cat="미니어처·돌하우스" data-year="2014" data-full="images/work_harbor_village_2014.jpg" data-cap="미니어처 항구 마을 — 눈 내린 밤, 불 밝힌 집들과 정박한 어선">
+          <div class="photo-box fit"><img src="images/work_harbor_village_2014.jpg" alt="미니어처 항구 마을" loading="lazy" decoding="async" /></div>
           <div class="photo-info"><div class="photo-title">항구 마을</div><div class="photo-year">2014.02.26</div></div>
         </div>
-        <div class="photo-card" data-full="images/sign_christmas_2015.jpg" data-cap="BABI Doll House since 2006 크리스마스 간판 — 공방을 장식한 메리 크리스마스 표찰">
-          <div class="photo-box fit"><img src="images/sign_christmas_2015.jpg" alt="BABI Doll House 크리스마스 간판" /></div>
+        <div class="photo-card" data-cat="공방·간판" data-year="2015" data-full="images/sign_christmas_2015.jpg" data-cap="BABI Doll House since 2006 크리스마스 간판 — 공방을 장식한 메리 크리스마스 표찰">
+          <div class="photo-box fit"><img src="images/sign_christmas_2015.jpg" alt="BABI Doll House 크리스마스 간판" loading="lazy" decoding="async" /></div>
           <div class="photo-info"><div class="photo-title">크리스마스 공방 간판</div><div class="photo-year">2015.02.27</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2021_mother_of_pearl_pendant_81.jpg" data-cap="꽃 문양을 넣은 자개·옻칠 펜던트 조명 (2021.07.16)" data-cat="자개·옻칠" data-year="2021">
+          <div class="photo-box fit"><img src="images/2021_mother_of_pearl_pendant_81.jpg" alt="꽃 문양을 넣은 자개·옻칠 펜던트 조명" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">자개·옻칠 펜던트 조명</div><div class="photo-year">2021.07.16</div><div class="photo-cat">자개·옻칠</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2021_mother_of_pearl_tray_set_82.jpg" data-cap="자개와 옻칠로 만든 쟁반·수저 세트 (2021.07.16)" data-cat="자개·옻칠" data-year="2021">
+          <div class="photo-box fit"><img src="images/2021_mother_of_pearl_tray_set_82.jpg" alt="자개와 옻칠로 만든 쟁반과 수저 세트" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">자개 옻칠 쟁반·수저 세트</div><div class="photo-year">2021.07.16</div><div class="photo-cat">자개·옻칠</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2021_mother_of_pearl_plates_83.jpg" data-cap="자개 옻칠 접시 두 점과 수저 (2021.07.16)" data-cat="자개·옻칠" data-year="2021">
+          <div class="photo-box fit"><img src="images/2021_mother_of_pearl_plates_83.jpg" alt="노란 자개 접시 두 점과 수저" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">자개 옻칠 접시 2점과 수저</div><div class="photo-year">2021.07.16</div><div class="photo-cat">자개·옻칠</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2021_yellow_plate_closeup_84.jpg" data-cap="노란 자개 접시 접사 (2021.07.16)" data-cat="자개·옻칠" data-year="2021">
+          <div class="photo-box fit"><img src="images/2021_yellow_plate_closeup_84.jpg" alt="노란 자개 접시 접사" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">노란 자개 접시 접사</div><div class="photo-year">2021.07.16</div><div class="photo-cat">자개·옻칠</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2021_copper_lamp_86.jpg" data-cap="구리 갓을 올린 자개·옻칠 스탠드 조명 (2021.07.16)" data-cat="자개·옻칠" data-year="2021">
+          <div class="photo-box fit"><img src="images/2021_copper_lamp_86.jpg" alt="구리 갓을 올린 자개·옻칠 스탠드 조명" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">자개 옻칠 스탠드 조명</div><div class="photo-year">2021.07.16</div><div class="photo-cat">자개·옻칠</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2021_lacquer_round_box_80.jpg" data-cap="옻칠·자개 원형함 뚜껑 작업 모습 (2021.07.15)" data-cat="자개·옻칠" data-year="2021">
+          <div class="photo-box fit"><img src="images/2021_lacquer_round_box_80.jpg" alt="옻칠과 자개로 꾸민 원형함 뚜껑 작업" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">옻칠·자개 원형함</div><div class="photo-year">2021.07.15</div><div class="photo-cat">자개·옻칠</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2014_mother_of_pearl_panel_72.jpg" data-cap="자개꽃 문양을 넣은 흑칠 작품 접사 (2014.01.27)" data-cat="자개·옻칠" data-year="2014">
+          <div class="photo-box fit"><img src="images/2014_mother_of_pearl_panel_72.jpg" alt="자개꽃 문양을 넣은 흑칠 작품 접사" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">자개꽃 문양 흑칠 작품</div><div class="photo-year">2014.01.27</div><div class="photo-cat">자개·옻칠</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2014_baby_room_mini_75.jpg" data-cap="아기 침대·서랍장·농구대가 있는 미니어처 아기방 (2014.02.25)" data-cat="미니어처·돌하우스" data-year="2014">
+          <div class="photo-box fit"><img src="images/2014_baby_room_mini_75.jpg" alt="아기 침대와 서랍장, 농구대가 있는 미니어처 아기방" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">미니어처 아기방</div><div class="photo-year">2014.02.25</div><div class="photo-cat">미니어처·돌하우스</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2014_wood_display_mini_77.jpg" data-cap="원목 진열장 가득 진열한 미니어처들 (2014.02.25)" data-cat="미니어처·돌하우스" data-year="2014">
+          <div class="photo-box fit"><img src="images/2014_wood_display_mini_77.jpg" alt="원목 진열장에 진열한 미니어처들" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">원목 진열장과 미니어처들</div><div class="photo-year">2014.02.25</div><div class="photo-cat">미니어처·돌하우스</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2014_hanok_window_mini_73.jpg" data-cap="미니어처 한옥 창호 접사 (2014.02.08)" data-cat="미니어처·돌하우스" data-year="2014">
+          <div class="photo-box fit"><img src="images/2014_hanok_window_mini_73.jpg" alt="한옥 창호 미니어처 접사" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">미니어처 한옥 창호</div><div class="photo-year">2014.02.08</div><div class="photo-cat">미니어처·돌하우스</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2014_child_frame_mini_74.jpg" data-cap="아이가 미니어처 액자를 들고 있는 사진 (2014.02.23)" data-cat="미니어처·돌하우스" data-year="2014">
+          <div class="photo-box fit"><img src="images/2014_child_frame_mini_74.jpg" alt="아이가 미니어처 액자를 들고 있는 사진" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">아이와 미니어처 액자</div><div class="photo-year">2014.02.23</div><div class="photo-cat">미니어처·돌하우스</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2014_award_shelf_76.jpg" data-cap="제37회 전국공예품대전 상장 등이 놓인 상장·자격증 진열 선반 (2014.02.25)" data-cat="수상·기록" data-year="2014">
+          <div class="photo-box fit"><img src="images/2014_award_shelf_76.jpg" alt="제37회 전국공예품대전 상장 등이 놓인 상장·자격증 선반" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">상장·자격증 진열 선반</div><div class="photo-year">2014.02.25</div><div class="photo-cat">수상·기록</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2013_church_pink_66.jpg" data-cap="분홍 벽지를 배경으로 찍은 미니어처 교회 (2013.03.01)" data-cat="미니어처·돌하우스" data-year="2013">
+          <div class="photo-box fit"><img src="images/2013_church_pink_66.jpg" alt="분홍 벽지 배경의 미니어처 교회" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">미니어처 교회 (분홍 벽지)</div><div class="photo-year">2013.03.01</div><div class="photo-cat">미니어처·돌하우스</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2013_wedding_couple_frame_64.jpg" data-cap="액자 속에 담은 미니어처 웨딩 커플 (2013.03.01)" data-cat="미니어처·돌하우스" data-year="2013">
+          <div class="photo-box fit"><img src="images/2013_wedding_couple_frame_64.jpg" alt="액자 속 미니어처 웨딩 커플" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">액자 속 미니어처 웨딩 커플</div><div class="photo-year">2013.03.01</div><div class="photo-cat">미니어처·돌하우스</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2013_wedding_stage_65.jpg" data-cap="커플 인형이 서 있는 미니어처 웨딩 무대 (2013.03.01)" data-cat="미니어처·돌하우스" data-year="2013">
+          <div class="photo-box fit"><img src="images/2013_wedding_stage_65.jpg" alt="커플 인형이 서 있는 미니어처 웨딩 무대" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">미니어처 웨딩 무대</div><div class="photo-year">2013.03.01</div><div class="photo-cat">미니어처·돌하우스</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2013_mini_shop_room_67.jpg" data-cap="미니어처 가게·방 (2013.03.01)" data-cat="미니어처·돌하우스" data-year="2013">
+          <div class="photo-box fit"><img src="images/2013_mini_shop_room_67.jpg" alt="미니어처 가게와 방" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">미니어처 가게·방</div><div class="photo-year">2013.03.01</div><div class="photo-cat">미니어처·돌하우스</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2013_craft_class_child_69.jpg" data-cap="아이와 함께 미니어처를 만드는 공예교실 (2013.06.17)" data-cat="공예교실·활동" data-year="2013">
+          <div class="photo-box fit"><img src="images/2013_craft_class_child_69.jpg" alt="아이와 함께 미니어처를 만드는 공예교실" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">아이와 함께 미니어처 제작</div><div class="photo-year">2013.06.17</div><div class="photo-cat">공예교실·활동</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2013_craft_class_70.jpg" data-cap="2013년 여름 공예교실 수업 풍경 (2013.07.17)" data-cat="공예교실·활동" data-year="2013">
+          <div class="photo-box fit"><img src="images/2013_craft_class_70.jpg" alt="2013년 여름 공예교실 수업" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">공예교실 수업 풍경</div><div class="photo-year">2013.07.17</div><div class="photo-cat">공예교실·활동</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2013_craft_class_71.jpg" data-cap="공예교실에 참가한 수강생들 (2013.07.17)" data-cat="공예교실·활동" data-year="2013">
+          <div class="photo-box fit"><img src="images/2013_craft_class_71.jpg" alt="공예교실에 참가한 수강생들" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">공예교실 참가자</div><div class="photo-year">2013.07.17</div><div class="photo-cat">공예교실·활동</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_gwacheon_disaster_kitchen_04.jpg" data-cap="과천로봇체험관 재난 체험 공간 — 불에 그을린 벽돌 벽과 부엌 세트 (2012.09 · 저해상 원본 화질 보정)" data-cat="과천로봇체험관" data-year="2012">
+          <div class="photo-box fit"><img src="images/2012_gwacheon_disaster_kitchen_04.jpg" alt="과천로봇체험관 재난 체험 공간 — 불탄 부엌과 가마솥" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">과천로봇체험관 재난 체험 공간 ①</div><div class="photo-year">2012.09</div><div class="photo-cat">과천로봇체험관</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_gwacheon_disaster_kitchen_05.jpg" data-cap="과천로봇체험관 재난 체험 공간 — 부엌 세트를 다른 각도에서 (2012.09 · 저해상 원본 화질 보정)" data-cat="과천로봇체험관" data-year="2012">
+          <div class="photo-box fit"><img src="images/2012_gwacheon_disaster_kitchen_05.jpg" alt="과천로봇체험관 재난 체험 공간 — 부엌 세트 다른 각도" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">과천로봇체험관 재난 체험 공간 ②</div><div class="photo-year">2012.09</div><div class="photo-cat">과천로봇체험관</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_gwacheon_disaster_kitchen_06.jpg" data-cap="과천로봇체험관 재난 체험 공간 — 무너진 벽과 가마솥이 놓인 세트 (2012.09 · 저해상 원본 화질 보정)" data-cat="과천로봇체험관" data-year="2012">
+          <div class="photo-box fit"><img src="images/2012_gwacheon_disaster_kitchen_06.jpg" alt="과천로봇체험관 재난 체험 공간 — 무너진 벽과 가마솥" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">과천로봇체험관 재난 체험 공간 ③</div><div class="photo-year">2012.09</div><div class="photo-cat">과천로봇체험관</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_gwacheon_disaster_kitchen_07.jpg" data-cap="과천로봇체험관 재난 체험 공간 — 유리 칸막이 너머로 본 전시 세트 (2012.09 · 저해상 원본 화질 보정)" data-cat="과천로봇체험관" data-year="2012">
+          <div class="photo-box fit"><img src="images/2012_gwacheon_disaster_kitchen_07.jpg" alt="과천로봇체험관 재난 체험 공간 — 유리 칸막이 너머 전시" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">과천로봇체험관 재난 체험 공간 ④</div><div class="photo-year">2012.09</div><div class="photo-cat">과천로봇체험관</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_craft_class_lecture_09.jpg" data-cap="대장암 환우를 위한 재활 프로그램 〈내 마음의 보석상자〉 공예교실 — 수업이 열린 강의실 (2012.09 · 저해상 원본 화질 보정)" data-cat="공예교실·활동" data-year="2012">
+          <div class="photo-box fit"><img src="images/2012_craft_class_lecture_09.jpg" alt="대장암 환우를 위한 재활 프로그램 내 마음의 보석상자 공예교실 강의실" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">〈내 마음의 보석상자〉 공예교실 강의실</div><div class="photo-year">2012.09</div><div class="photo-cat">공예교실·활동</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_craft_class_slide_10.jpg" data-cap="〈내 마음의 보석상자〉 공예교실 수업 장면 (2012.09 · 저해상 원본 화질 보정)" data-cat="공예교실·활동" data-year="2012">
+          <div class="photo-box fit"><img src="images/2012_craft_class_slide_10.jpg" alt="내 마음의 보석상자 공예교실 수업 화면" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">〈내 마음의 보석상자〉 공예교실 수업</div><div class="photo-year">2012.09</div><div class="photo-cat">공예교실·활동</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_craft_class_hands_13.jpg" data-cap="〈내 마음의 보석상자〉 공예교실 — 자개 공예 작품을 만드는 수강생들 (2012.09 · 저해상 원본 화질 보정)" data-cat="공예교실·활동" data-year="2012">
+          <div class="photo-box fit"><img src="images/2012_craft_class_hands_13.jpg" alt="공예교실에서 자개 공예를 작업하는 수강생들" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">수강생들의 자개 공예 작업</div><div class="photo-year">2012.09</div><div class="photo-cat">공예교실·활동</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_craft_class_display_14.jpg" data-cap="공예교실에서 완성한 자개 작품 전시 테이블 (2012.09 · 저해상 원본 화질 보정)" data-cat="공예교실·활동" data-year="2012">
+          <div class="photo-box fit"><img src="images/2012_craft_class_display_14.jpg" alt="자개 작품 전시 테이블 앞의 두 분" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">자개 작품 전시 테이블</div><div class="photo-year">2012.09</div><div class="photo-cat">공예교실·활동</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_craft_class_room_20.jpg" data-cap="〈내 마음의 보석상자〉 공예교실 — 긴 테이블에 둘러앉아 수업 중 (2012.09 · 눕혀진 원본 바로 세우고 화질 보정)" data-cat="공예교실·활동" data-year="2012">
+          <div class="photo-box fit"><img src="images/2012_craft_class_room_20.jpg" alt="긴 테이블에 둘러앉아 자개 공예를 하는 공예교실" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">공예교실 수업 풍경</div><div class="photo-year">2012.09</div><div class="photo-cat">공예교실·활동</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_kids_craft_class_63.jpg" data-cap="아이들의 공작 수업 풍경 네 컷 (2012.12.11)" data-cat="공예교실·활동" data-year="2012">
+          <div class="photo-box fit"><img src="images/2012_kids_craft_class_63.jpg" alt="아이들이 공작 수업을 받는 모습 네 컷" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">아이들 공작 수업 네 컷</div><div class="photo-year">2012.12.11</div><div class="photo-cat">공예교실·활동</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_mother_of_pearl_discs_08.jpg" data-cap="자개와 옻칠로 만든 둥근 펜던트·단추 소품들 (2012.09 · 저해상 원본 화질 보정)" data-cat="자개·옻칠" data-year="2012">
+          <div class="photo-box fit"><img src="images/2012_mother_of_pearl_discs_08.jpg" alt="자개와 옻칠로 만든 원형 펜던트·단추 소품" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">자개·옻칠 원형 소품</div><div class="photo-year">2012.09</div><div class="photo-cat">자개·옻칠</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_mother_of_pearl_plates_11.jpg" data-cap="자개 문양을 새긴 접시와 거울 등 자개 공예 작품 전시 (2012.09 · 저해상 원본 화질 보정)" data-cat="자개·옻칠" data-year="2012">
+          <div class="photo-box fit"><img src="images/2012_mother_of_pearl_plates_11.jpg" alt="자개 문양을 새긴 접시와 거울 전시" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">자개 문양 접시·거울 전시</div><div class="photo-year">2012.09</div><div class="photo-cat">자개·옻칠</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_mother_of_pearl_boxes_12.jpg" data-cap="자개로 장식한 작은 작품 상자들 (2012.09 · 저해상 원본 화질 보정)" data-cat="자개·옻칠" data-year="2012">
+          <div class="photo-box fit"><img src="images/2012_mother_of_pearl_boxes_12.jpg" alt="자개로 장식한 작품 상자들" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">자개 작품 상자들</div><div class="photo-year">2012.09</div><div class="photo-cat">자개·옻칠</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_mother_of_pearl_frames_15.jpg" data-cap="자개로 장식한 액자들 진열 (2012.09 · 저해상 원본 화질 보정)" data-cat="자개·옻칠" data-year="2012">
+          <div class="photo-box fit"><img src="images/2012_mother_of_pearl_frames_15.jpg" alt="자개로 장식한 액자들 진열" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">자개 액자들</div><div class="photo-year">2012.09</div><div class="photo-cat">자개·옻칠</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_mother_of_pearl_boxes_16.jpg" data-cap="자개함 네 컷 콜라주 (2012.09 · 저해상 원본 화질 보정)" data-cat="자개·옻칠" data-year="2012">
+          <div class="photo-box fit"><img src="images/2012_mother_of_pearl_boxes_16.jpg" alt="자개함 네 컷 콜라주" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">자개함 네 컷</div><div class="photo-year">2012.09</div><div class="photo-cat">자개·옻칠</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_mother_of_pearl_hex_boxes_17.jpg" data-cap="빨강·초록 육각 자개함 등 (2012.09 · 저해상 원본 화질 보정)" data-cat="자개·옻칠" data-year="2012">
+          <div class="photo-box fit"><img src="images/2012_mother_of_pearl_hex_boxes_17.jpg" alt="빨강·초록 육각 자개함" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">자개함 (육각 등)</div><div class="photo-year">2012.09</div><div class="photo-cat">자개·옻칠</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_mother_of_pearl_mirror_19.jpg" data-cap="학과 꽃 문양을 새긴 자개 화장대·거울 액자 (2012.09 · 저해상 원본 화질 보정)" data-cat="자개·옻칠" data-year="2012">
+          <div class="photo-box fit"><img src="images/2012_mother_of_pearl_mirror_19.jpg" alt="학과 꽃 문양을 새긴 자개 거울 액자" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">자개 화장대·거울 액자</div><div class="photo-year">2012.09</div><div class="photo-cat">자개·옻칠</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_mini_living_sofa_01.jpg" data-cap="사과무늬 소파와 스탠드, 책, 꽃으로 꾸민 미니어처 거실 디오라마 (2012.09 · 저해상 원본 화질 보정)" data-cat="미니어처·돌하우스" data-year="2012">
+          <div class="photo-box fit"><img src="images/2012_mini_living_sofa_01.jpg" alt="사과무늬 소파와 스탠드·책·꽃으로 꾸민 미니어처 거실" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">미니어처 거실 디오라마</div><div class="photo-year">2012.09</div><div class="photo-cat">미니어처·돌하우스</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_photo_frame_garden_37.jpg" data-cap="그네 의자·새집·울타리 꽃밭을 꾸민 돌하우스 사진액자 「미니정원」 (2012년 판매 화면 캡처)" data-cat="미니어처·돌하우스" data-year="2012">
+          <div class="photo-box fit"><img src="images/2012_photo_frame_garden_37.jpg" alt="그네 의자와 새집, 꽃밭을 꾸민 돌하우스 사진액자" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">돌하우스 사진액자 — 미니정원</div><div class="photo-year">2012.10.28</div><div class="photo-cat">미니어처·돌하우스</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_photo_frame_wedding_38.jpg" data-cap="흰 테이블·의자와 웨딩 소품을 꾸민 돌하우스 사진액자 「웨딩」 (2012년 판매 화면 캡처)" data-cat="미니어처·돌하우스" data-year="2012">
+          <div class="photo-box fit"><img src="images/2012_photo_frame_wedding_38.jpg" alt="흰 테이블과 의자, 웨딩 소품을 꾸민 돌하우스 사진액자" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">돌하우스 사진액자 — 웨딩</div><div class="photo-year">2012.10.29</div><div class="photo-cat">미니어처·돌하우스</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_church_collage_45.jpg" data-cap="꽃 아치와 십자가로 꾸민 미니어처 교회 두 컷 (2012.11.05)" data-cat="미니어처·돌하우스" data-year="2012">
+          <div class="photo-box fit"><img src="images/2012_church_collage_45.jpg" alt="꽃 아치로 꾸민 미니어처 교회 두 컷" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">미니어처 교회 (두 컷)</div><div class="photo-year">2012.11.05</div><div class="photo-cat">미니어처·돌하우스</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_mini_desk_47.jpg" data-cap="바이올린과 스탠드 조명을 놓은 미니어처 책상 두 컷 (2012.11.05)" data-cat="미니어처·돌하우스" data-year="2012">
+          <div class="photo-box fit"><img src="images/2012_mini_desk_47.jpg" alt="바이올린과 스탠드 조명을 놓은 미니어처 책상" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">미니어처 책상·스탠드</div><div class="photo-year">2012.11.05</div><div class="photo-cat">미니어처·돌하우스</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_mini_sushi_restaurant_49.jpg" data-cap="초밥과 반찬을 차린 미니어처 식당 (2012.11.07)" data-cat="미니어처·돌하우스" data-year="2012">
+          <div class="photo-box fit"><img src="images/2012_mini_sushi_restaurant_49.jpg" alt="초밥과 반찬을 차린 미니어처 식당" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">미니어처 초밥집</div><div class="photo-year">2012.11.07</div><div class="photo-cat">미니어처·돌하우스</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_street_food_stall_21.jpg" data-cap="미니어처 포장마차·음식 가판대 (2012.09.14)" data-cat="미니어처·돌하우스" data-year="2012">
+          <div class="photo-box fit"><img src="images/2012_street_food_stall_21.jpg" alt="미니어처 포장마차와 음식 가판대" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">미니어처 포장마차·음식 가판대</div><div class="photo-year">2012.09.14</div><div class="photo-cat">미니어처·돌하우스</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_dried_fish_shop_22.jpg" data-cap="미니어처 건어물·반찬 가게 (2012.09.14)" data-cat="미니어처·돌하우스" data-year="2012">
+          <div class="photo-box fit"><img src="images/2012_dried_fish_shop_22.jpg" alt="미니어처 건어물과 반찬을 진열한 가게" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">미니어처 건어물·반찬 가게</div><div class="photo-year">2012.09.14</div><div class="photo-cat">미니어처·돌하우스</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_market_stalls_collage_23.jpg" data-cap="미니 시장 가판대 네 컷 콜라주 (2012.09.14)" data-cat="미니어처·돌하우스" data-year="2012">
+          <div class="photo-box fit"><img src="images/2012_market_stalls_collage_23.jpg" alt="미니 시장 가판대 네 컷 콜라주" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">미니 시장 가판대 네 컷</div><div class="photo-year">2012.09.14</div><div class="photo-cat">미니어처·돌하우스</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_mini_rooms_strip_24.jpg" data-cap="미니어처 방·카페 연작을 이은 세로 콜라주 (2012.09.19)" data-cat="미니어처·돌하우스" data-year="2012">
+          <div class="photo-box fit tall"><img src="images/2012_mini_rooms_strip_24.jpg" alt="미니어처 방과 카페 연작 세로 콜라주" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">미니어처 방·카페 연작</div><div class="photo-year">2012.09.19</div><div class="photo-cat">미니어처·돌하우스</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_mini_series_strip_25.jpg" data-cap="미니어처 작품 연작을 이은 세로 콜라주 (2012.09.19)" data-cat="미니어처·돌하우스" data-year="2012">
+          <div class="photo-box fit tall"><img src="images/2012_mini_series_strip_25.jpg" alt="미니어처 연작 세로 콜라주" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">미니어처 연작 (세로 콜라주)</div><div class="photo-year">2012.09.19</div><div class="photo-cat">미니어처·돌하우스</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_mini_house_kitchen_26.jpg" data-cap="노란 방과 부엌으로 꾸민 미니어처 집 네 컷 (2012.09.19)" data-cat="미니어처·돌하우스" data-year="2012">
+          <div class="photo-box fit"><img src="images/2012_mini_house_kitchen_26.jpg" alt="노란 방과 부엌이 있는 미니어처 집 네 컷" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">미니어처 집 (노란 방·부엌)</div><div class="photo-year">2012.09.19</div><div class="photo-cat">미니어처·돌하우스</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_creperie_shop_27.jpg" data-cap="미니어처 크레페 가게 「CREPERIE」 (2012.10.04)" data-cat="미니어처·돌하우스" data-year="2012">
+          <div class="photo-box fit"><img src="images/2012_creperie_shop_27.jpg" alt="미니어처 크레페 가게 CREPERIE" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">미니어처 CREPERIE 가게</div><div class="photo-year">2012.10.04</div><div class="photo-cat">미니어처·돌하우스</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_mini_food_28.jpg" data-cap="피자·빵·디저트 미니어처 소품 (2012.10.06)" data-cat="미니어처·돌하우스" data-year="2012">
+          <div class="photo-box fit"><img src="images/2012_mini_food_28.jpg" alt="피자와 빵, 디저트 미니어처" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">미니어처 음식 (피자·빵·디저트)</div><div class="photo-year">2012.10.06</div><div class="photo-cat">미니어처·돌하우스</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_mini_room_child_29.jpg" data-cap="미니어처 방과 아이가 공작하는 모습 (2012.10.07)" data-cat="미니어처·돌하우스" data-year="2012">
+          <div class="photo-box fit"><img src="images/2012_mini_room_child_29.jpg" alt="미니어처 방과 아이가 공작하는 모습" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">미니어처 방과 아이의 공작</div><div class="photo-year">2012.10.07</div><div class="photo-cat">미니어처·돌하우스</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_mini_attic_30.jpg" data-cap="다락·지붕과 화분을 꾸민 미니어처 (2012.10.10)" data-cat="미니어처·돌하우스" data-year="2012">
+          <div class="photo-box fit"><img src="images/2012_mini_attic_30.jpg" alt="다락과 지붕, 화분을 꾸민 미니어처" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">미니어처 다락·지붕과 화분</div><div class="photo-year">2012.10.10</div><div class="photo-cat">미니어처·돌하우스</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_fipan_display_31.jpg" data-cap="생활용품 미니어처를 진열한 진열대 「Fipan」 (2012.10.11)" data-cat="미니어처·돌하우스" data-year="2012">
+          <div class="photo-box fit"><img src="images/2012_fipan_display_31.jpg" alt="생활용품 미니어처가 놓인 진열대 Fipan" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">미니어처 진열대 Fipan</div><div class="photo-year">2012.10.11</div><div class="photo-cat">미니어처·돌하우스</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_mini_cosmetics_32.jpg" data-cap="작은 화장품·약병 미니어처 소품 (2012.10.11)" data-cat="미니어처·돌하우스" data-year="2012">
+          <div class="photo-box fit"><img src="images/2012_mini_cosmetics_32.jpg" alt="작은 화장품과 약병 미니어처" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">미니어처 화장품·약병 소품</div><div class="photo-year">2012.10.11</div><div class="photo-cat">미니어처·돌하우스</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_mini_collage_33.jpg" data-cap="미니어처 방·아이·가게 콜라주 (2012.10.14)" data-cat="미니어처·돌하우스" data-year="2012">
+          <div class="photo-box fit"><img src="images/2012_mini_collage_33.jpg" alt="미니어처 방과 가게, 아이 콜라주" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">미니어처 방·가게 콜라주</div><div class="photo-year">2012.10.14</div><div class="photo-cat">미니어처·돌하우스</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_cake_display_34.jpg" data-cap="케이크와 디저트를 채운 미니어처 진열장 (2012.10.16)" data-cat="미니어처·돌하우스" data-year="2012">
+          <div class="photo-box fit"><img src="images/2012_cake_display_34.jpg" alt="케이크와 디저트를 채운 미니어처 진열장" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">미니어처 케이크 진열장</div><div class="photo-year">2012.10.16</div><div class="photo-cat">미니어처·돌하우스</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_wedding_cake_bouquet_35.jpg" data-cap="웨딩케이크와 부케 미니어처 (2012.10.26)" data-cat="미니어처·돌하우스" data-year="2012">
+          <div class="photo-box fit"><img src="images/2012_wedding_cake_bouquet_35.jpg" alt="웨딩케이크와 부케 미니어처" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">미니어처 웨딩케이크·부케</div><div class="photo-year">2012.10.26</div><div class="photo-cat">미니어처·돌하우스</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_korean_table_setting_36.jpg" data-cap="정갈한 한식 상차림 미니어처 (2012.10.27)" data-cat="미니어처·돌하우스" data-year="2012">
+          <div class="photo-box fit"><img src="images/2012_korean_table_setting_36.jpg" alt="한식 상차림 미니어처" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">미니어처 한식 상차림</div><div class="photo-year">2012.10.27</div><div class="photo-cat">미니어처·돌하우스</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_blue_kitchen_collage_39.jpg" data-cap="파란 주방 미니어처와 아이 콜라주 (2012.10.30)" data-cat="미니어처·돌하우스" data-year="2012">
+          <div class="photo-box fit"><img src="images/2012_blue_kitchen_collage_39.jpg" alt="파란 주방 미니어처와 아이 콜라주" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">미니어처 파란 주방</div><div class="photo-year">2012.10.30</div><div class="photo-cat">미니어처·돌하우스</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_blue_kitchen_sign_41.jpg" data-cap="파란 주방 미니어처와 「BABI Doll House」 간판 콜라주 (2012.11.01)" data-cat="미니어처·돌하우스" data-year="2012">
+          <div class="photo-box fit"><img src="images/2012_blue_kitchen_sign_41.jpg" alt="파란 주방 미니어처와 BABI Doll House 간판" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">파란 주방과 BABI Doll House 간판</div><div class="photo-year">2012.11.01</div><div class="photo-cat">미니어처·돌하우스</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_workshop_mini_props_42.jpg" data-cap="작업 중인 모습과 미니어처 소품 콜라주 (2012.11.01)" data-cat="미니어처·돌하우스" data-year="2012">
+          <div class="photo-box fit"><img src="images/2012_workshop_mini_props_42.jpg" alt="작업 중인 모습과 미니어처 소품 콜라주" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">작업 중인 모습과 미니어처 소품</div><div class="photo-year">2012.11.01</div><div class="photo-cat">미니어처·돌하우스</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_pink_frame_collage_43.jpg" data-cap="분홍 테두리로 꾸민 미니어처 전시 콜라주 (2012.11.02)" data-cat="미니어처·돌하우스" data-year="2012">
+          <div class="photo-box fit"><img src="images/2012_pink_frame_collage_43.jpg" alt="분홍 테두리 미니어처 전시 콜라주" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">분홍 테두리 미니어처 콜라주</div><div class="photo-year">2012.11.02</div><div class="photo-cat">미니어처·돌하우스</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_pink_frame_cake_44.jpg" data-cap="「BABI Doll House」 배너와 케이크 미니어처 콜라주 (2012.11.02)" data-cat="미니어처·돌하우스" data-year="2012">
+          <div class="photo-box fit"><img src="images/2012_pink_frame_cake_44.jpg" alt="BABI Doll House 배너와 케이크 미니어처" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">BABI Doll House 배너와 케이크</div><div class="photo-year">2012.11.02</div><div class="photo-cat">미니어처·돌하우스</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_church_work_50.jpg" data-cap="미니어처 교회 제작 과정과 완성 모습 네 컷 (2012.11.08)" data-cat="미니어처·돌하우스" data-year="2012">
+          <div class="photo-box fit"><img src="images/2012_church_work_50.jpg" alt="미니어처 교회 제작 과정과 완성 네 컷" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">미니어처 교회 제작과 완성</div><div class="photo-year">2012.11.08</div><div class="photo-cat">미니어처·돌하우스</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_pink_mini_room_53.jpg" data-cap="핑크 소품으로 꾸민 미니어처 방 (2012.11.10)" data-cat="미니어처·돌하우스" data-year="2012">
+          <div class="photo-box fit"><img src="images/2012_pink_mini_room_53.jpg" alt="핑크 소품으로 꾸민 미니어처 방" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">핑크 소품 미니어처 방</div><div class="photo-year">2012.11.10</div><div class="photo-cat">미니어처·돌하우스</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_bookshelf_living_56.jpg" data-cap="책장과 거실 가구를 꾸민 미니어처 「BABI Doll House」 (2012.11.10)" data-cat="미니어처·돌하우스" data-year="2012">
+          <div class="photo-box fit"><img src="images/2012_bookshelf_living_56.jpg" alt="BABI Doll House 책장 거실 미니어처" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">미니어처 책장 거실</div><div class="photo-year">2012.11.10</div><div class="photo-cat">미니어처·돌하우스</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_mini_food_slices_58.jpg" data-cap="나무 슬라이스 위에 놓인 미니어처 음식 (2012.11.12)" data-cat="미니어처·돌하우스" data-year="2012">
+          <div class="photo-box fit"><img src="images/2012_mini_food_slices_58.jpg" alt="나무 슬라이스 위에 놓인 미니어처 음식" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">나무 슬라이스 위 미니어처 음식</div><div class="photo-year">2012.11.12</div><div class="photo-cat">미니어처·돌하우스</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_church_halloween_59.jpg" data-cap="할로윈 장식 프레임에 담은 미니어처 교회 (2012.11.13)" data-cat="미니어처·돌하우스" data-year="2012">
+          <div class="photo-box fit"><img src="images/2012_church_halloween_59.jpg" alt="할로윈 장식 프레임 속 미니어처 교회" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">미니어처 교회 (할로윈 프레임)</div><div class="photo-year">2012.11.13</div><div class="photo-cat">미니어처·돌하우스</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2012_fireplace_wreath_61.jpg" data-cap="리스와 벽난로를 꾸민 미니어처 네 컷 (2012.11.24)" data-cat="미니어처·돌하우스" data-year="2012">
+          <div class="photo-box fit"><img src="images/2012_fireplace_wreath_61.jpg" alt="리스와 벽난로를 꾸민 미니어처 네 컷" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">미니어처 벽난로·리스</div><div class="photo-year">2012.11.24</div><div class="photo-cat">미니어처·돌하우스</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2007_custom_order_houses_54.jpg" data-cap="2007년 주문제작 기록 — 2층 하우스, 홈패션 샵, 러브하우스, 목욕탕, 안나수이 샵 (블로그 글 화면 캡처)" data-cat="미니어처·돌하우스" data-year="2007">
+          <div class="photo-box fit"><img src="images/2007_custom_order_houses_54.jpg" alt="2007년 주문제작한 2층 하우스, 홈패션 샵, 러브하우스, 목욕탕, 안나수이 샵" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">주문제작 미니어처 하우스·샵</div><div class="photo-year">2007 주문제작</div><div class="photo-cat">미니어처·돌하우스</div></div>
+        </div>
+        <div class="photo-card" data-full="images/2007_custom_order_shops_55.jpg" data-cap="2007년 주문제작 기록 — 우체국, 베이커리, 맥도날드, 한옥 샵 (블로그 글 화면 캡처)" data-cat="미니어처·돌하우스" data-year="2007">
+          <div class="photo-box fit"><img src="images/2007_custom_order_shops_55.jpg" alt="2007년 주문제작한 우체국, 베이커리, 맥도날드, 한옥 샵" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">주문제작 미니어처 — 우체국·베이커리·맥도날드·한옥 샵</div><div class="photo-year">2007 주문제작</div><div class="photo-cat">미니어처·돌하우스</div></div>
         </div>
       </div>
     </section>
@@ -831,8 +1214,10 @@
           <ul class="tl-list">
             <li>2008 나전칠기 자개 라인·수업 개설 · 수안보 온천축제 · 유방암 핑크 조명 행사 미니등</li>
             <li>2009 SBS 〈박수홍의 기분좋은 작전〉 미니어처 제작 · 라네즈 슬림팩 기념 챔버 제작</li>
-            <li>2010–2011 제주 메이즈랜드 모형 · 과천 과학관 로봇 체험관 모형 제작</li>
-            <li>2012 이대목동병원 대장암 환우 공예교실 · 삼성 갤럭시S3 출시 기념 카페 모형</li>
+            <li>2010–2011 제주 메이즈랜드 모형 제작</li>
+            <li>2012 과천로봇체험관 <strong>재난 체험 공간</strong> 세트 제작</li>
+            <li>2012–2013 대장암 환우 재활 프로그램 〈내 마음의 보석상자〉 공예교실 진행 (이대목동병원)</li>
+            <li>2012 삼성 갤럭시S3 출시 기념 카페 모형</li>
           </ul>
         </div>
         <div class="tl-item" data-era="jeju">
@@ -958,6 +1343,42 @@
     lb.addEventListener('click', e => {
       if (e.target === lb) lb.classList.remove('open');
     });
+
+    // Gallery filters (category / year)
+    (function () {
+      const gCards = Array.from(document.querySelectorAll('.gallery-grid .photo-card'));
+      const catBtns = Array.from(document.querySelectorAll('[data-cat-filter]'));
+      const yrBtns = Array.from(document.querySelectorAll('[data-yr-filter]'));
+      const gStatus = document.getElementById('galleryStatus');
+      const gTotal = document.getElementById('galleryTotal');
+      if (gTotal) gTotal.textContent = gCards.length;
+      let activeCat = 'all';
+      let activeYr = 'all';
+      function applyGalleryFilter() {
+        let shown = 0;
+        gCards.forEach(card => {
+          const cat = card.dataset.cat || '';
+          const yr = parseInt(card.dataset.year || '0', 10);
+          const okCat = activeCat === 'all' || cat === activeCat;
+          const okYr = activeYr === 'all' || (activeYr === 'pre2010' ? (yr > 0 && yr <= 2010) : String(yr) === activeYr);
+          const ok = okCat && okYr;
+          card.classList.toggle('hidden', !ok);
+          if (ok) shown++;
+        });
+        if (gStatus) gStatus.textContent = shown === gCards.length ? ('전체 ' + gCards.length + '점') : (shown + '점 표시 중 (전체 ' + gCards.length + '점)');
+      }
+      catBtns.forEach(btn => btn.addEventListener('click', () => {
+        activeCat = btn.dataset.catFilter;
+        catBtns.forEach(b => b.classList.toggle('active', b === btn));
+        applyGalleryFilter();
+      }));
+      yrBtns.forEach(btn => btn.addEventListener('click', () => {
+        activeYr = btn.dataset.yrFilter;
+        yrBtns.forEach(b => b.classList.toggle('active', b === btn));
+        applyGalleryFilter();
+      }));
+      applyGalleryFilter();
+    })();
   </script>
 </body>
 </html>
