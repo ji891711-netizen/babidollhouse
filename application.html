@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>바비돌하우스 수강신청서 | 제주 애월 미니어처·돌하우스 공방</title>
+  <meta name="description" content="바비돌하우스 공방 수강신청서. 성명·연락처·주소와 희망 과정(평일반·직장인반·주말반)을 적어 A4로 인쇄하거나 이메일·문자로 보내 주세요. 제주특별자치도 제주시 애월읍 하소로 449 · 010-9959-9693." />
+  <meta name="author" content="바비돌하우스" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://ji891711-netizen.github.io/babidollhouse/apply.html" />
+  <meta name="theme-color" content="#55684b" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="바비돌하우스" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="바비돌하우스 수강신청서 — 제주 애월 미니어처·돌하우스 공방" />
+  <meta property="og:description" content="바비돌하우스 수강신청서. 작성 후 A4 인쇄 또는 이메일·문자로 보내 주세요. 제주특별자치도 제주시 애월읍 하소로 449 · 010-9959-9693." />
+  <meta property="og:url" content="https://ji891711-netizen.github.io/babidollhouse/apply.html" />
+  <meta property="og:image" content="https://ji891711-netizen.github.io/babidollhouse/images/og-cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="images/og-cover.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;700&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
+  <style>
+    :root {
+      --bg: #faf6f0;
+      --surface: #ffffff;
+      --surface-soft: #f4efe7;
+      --ink: #2a211b;
+      --muted: #6e6257;
+      --sage: #55684b;
+      --sage-soft: #e6ece2;
+      --terracotta: #b86646;
+      --line: #e5dccf;
+      --shadow: 0 8px 28px rgba(42, 33, 27, 0.06);
+      --radius: 18px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171411;
+        --surface: #211d19;
+        --surface-soft: #2a241f;
+        --ink: #f4eee6;
+        --muted: #b1a598;
+        --sage: #8da37f;
+        --sage-soft: #263022;
+        --terracotta: #d98767;
+        --line: #352e27;
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    body {
+      padding-bottom: calc(36px + env(safe-area-inset-bottom));
+    }
+
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 18px 16px 30px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 0 16px;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-name {
+      font-family: "Hahmlet", serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-since {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--sage);
+      background: var(--sage-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--sage);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--line);
+      color: var(--ink);
+    }
+
+    .btn-sm {
+      padding: 7px 13px;
+      font-size: 0.84rem;
+      border-radius: 10px;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .toolbar-text {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .toolbar-text strong {
+      font-size: 0.98rem;
+    }
+
+    .toolbar-text span {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Application sheet */
+    .sheet {
+      margin-top: 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 30px 30px 26px;
+    }
+
+    @media (max-width: 560px) {
+      .sheet {
+        padding: 20px 16px 20px;
+        border-radius: 18px;
+      }
+    }
+
+    .sheet-head {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .sheet-id {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      max-width: 320px;
+    }
+
+    .sheet-logo {
+      width: 112px;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+    }
+
+    .sheet-contact {
+      font-style: normal;
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.6;
+      word-break: break-word;
+    }
+
+    .sheet-contact a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .sheet-contact a:hover {
+      color: var(--sage);
+      text-decoration: underline;
+    }
+
+    .sheet-contact .addr {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .sheet-title {
+      font-family: "Hahmlet", serif;
+      font-size: clamp(1.45rem, 4.4vw, 1.95rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin: 0;
+      line-height: 1.3;
+    }
+
+    @media (min-width: 640px) {
+      .sheet-head {
+        grid-template-columns: 240px 1fr;
+        align-items: center;
+      }
+
+      .sheet-title {
+        text-align: center;
+      }
+    }
+
+    /* Form rows */
+    .form-body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .frow {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      align-items: center;
+      gap: 8px 12px;
+      padding: 5px 0;
+    }
+
+    .flabel {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    .finput {
+      width: 100%;
+      font: inherit;
+      font-size: 0.98rem;
+      color: var(--ink);
+      background: var(--surface-soft);
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 10px 13px;
+      transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .finput::placeholder {
+      color: var(--muted);
+      opacity: 0.62;
+    }
+
+    .finput:focus {
+      outline: none;
+      border-color: var(--sage);
+      background: var(--surface);
+      box-shadow: 0 0 0 3px rgba(85, 104, 75, 0.18);
+    }
+
+    .finput[hidden] {
+      display: none;
+    }
+
+    .addr-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .addr-fields .addr2 {
+      width: 70%;
+    }
+
+    @media (max-width: 560px) {
+      .addr-fields .addr2 {
+        width: 100%;
+      }
+    }
+
+    .fgroup {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .choice-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2px 16px;
+    }
+
+    .choice {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 0;
+      font-size: 0.93rem;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .choice input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      margin: 0;
+    }
+
+    .mark {
+      width: 19px;
+      height: 19px;
+      flex: none;
+      display: inline-grid;
+      place-items: center;
+      border: 1.6px solid var(--muted);
+      border-radius: 50%;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .choice input[type="checkbox"] + .mark {
+      border-radius: 4px;
+    }
+
+    .choice:hover .mark {
+      border-color: var(--sage);
+    }
+
+    .choice input:focus-visible + .mark {
+      outline: 2px solid var(--sage);
+      outline-offset: 2px;
+    }
+
+    .choice input:checked + .mark {
+      background: var(--sage);
+      border-color: var(--sage);
+    }
+
+    .choice input[type="radio"]:checked + .mark::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #fff;
+    }
+
+    .choice input[type="checkbox"]:checked + .mark::after {
+      content: "";
+      width: 9px;
+      height: 5px;
+      border-left: 2px solid #fff;
+      border-bottom: 2px solid #fff;
+      transform: rotate(-45deg) translate(0.5px, -1px);
+    }
+
+    .finput.inline-etc {
+      width: 170px;
+      max-width: 100%;
+      padding: 5px 10px;
+      font-size: 0.86rem;
+      border-radius: 8px;
+    }
+
+    .rule {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 10px 0 8px;
+    }
+
+    .frow-message {
+      align-items: start;
+      padding-top: 8px;
+    }
+
+    .frow-message .flabel {
+      padding-top: 9px;
+    }
+
+    .ftextarea {
+      min-height: 148px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    /* Sheet footer */
+    .sheet-foot {
+      margin-top: 22px;
+      padding-top: 12px;
+      border-top: 2px solid var(--sage);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .sheet-quote {
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.45;
+      text-align: right;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .sheet-logo-foot {
+      width: 52px;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+    }
+
+    /* After-sheet info */
+    .after {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .after p {
+      margin: 0;
+    }
+
+    .after a {
+      color: var(--sage);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(22px + env(safe-area-inset-bottom));
+      transform: translate(-50%, 16px);
+      max-width: calc(100vw - 32px);
+      background: rgba(32, 27, 23, 0.94);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 11px 18px;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 50;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Print: A4 한 장 */
+    @page {
+      size: A4;
+      margin: 12mm 13mm;
+    }
+
+    @media print {
+      :root {
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --surface-soft: #f5f2ed;
+        --ink: #1c1713;
+        --muted: #4e4841;
+        --sage: #4c6042;
+        --sage-soft: #e6ece2;
+        --terracotta: #a8583a;
+        --line: #c9c1b5;
+        --shadow: none;
+      }
+
+      html, body {
+        background: #fff !important;
+        color: #1c1713 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      body {
+        padding: 0;
+      }
+
+      .no-print,
+      .toolbar,
+      .topbar,
+      .after,
+      .toast {
+        display: none !important;
+      }
+
+      .wrap {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .sheet {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        background: #fff;
+      }
+
+      .finput {
+        background: #f5f2ed !important;
+        border-color: #cfc8bc !important;
+      }
+
+      .choice input:checked + .mark {
+        background: #3f4f37 !important;
+        border-color: #3f4f37 !important;
+      }
+
+      .sheet-foot {
+        border-top-color: #4c6042 !important;
+      }
+
+      .frow {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar no-print">
+      <a class="brand" href="./">
+        <span class="brand-name">바비돌하우스</span>
+        <span class="brand-since">SINCE 2006 · JEJU</span>
+      </a>
+      <a class="btn btn-outline btn-sm" href="./">← 홈페이지로</a>
+    </header>
+
+    <div class="toolbar no-print">
+      <div class="toolbar-text">
+        <strong>수강신청서 작성</strong>
+        <span>빈칸을 채운 뒤 A4로 인쇄하거나 PDF로 저장할 수 있어요. 입력한 내용은 이 페이지에 저장되지 않고, 인쇄하거나 아래 버튼으로 보내기 전까지 어디로도 전송되지 않아요.</span>
+      </div>
+      <div class="toolbar-actions">
+        <button type="button" class="btn btn-primary" id="btnPrint">🖨️ A4 인쇄 · PDF 저장</button>
+        <button type="button" class="btn btn-outline" id="btnCopy">📋 내용 복사</button>
+        <button type="button" class="btn btn-outline" id="btnEmail">✉️ 이메일로 보내기</button>
+        <button type="button" class="btn btn-outline" id="btnSms">💬 문자로 보내기</button>
+      </div>
+    </div>
+
+    <main>
+      <form class="sheet" id="applyForm" novalidate autocomplete="on">
+        <div class="sheet-head">
+          <div class="sheet-id">
+            <img class="sheet-logo" src="images/logo_babi_doll_house_crop.png" alt="BABI Doll House 오두막 로고" width="690" height="594" />
+            <address class="sheet-contact">
+              <div class="addr">제주특별자치도 제주시 애월읍 하소로 449</div>
+              <div><a href="tel:010-9959-9693">010-9959-9693</a></div>
+              <div><a href="mailto:mun02@naver.com">mun02@naver.com</a></div>
+              <div><a href="https://ji891711-netizen.github.io/babidollhouse/">https://ji891711-netizen.github.io/babidollhouse/</a></div>
+            </address>
+          </div>
+          <h1 class="sheet-title">바비돌하우스 수강신청서</h1>
+        </div>
+
+        <div class="form-body">
+          <div class="frow">
+            <label class="flabel" for="f-name">성명</label>
+            <input class="finput" id="f-name" name="name" type="text" autocomplete="name" placeholder="이름을 적어 주세요" />
+          </div>
+
+          <div class="frow">
+            <label class="flabel" for="f-email">이메일</label>
+            <input class="finput" id="f-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="example@email.com" />
+          </div>
+
+          <div class="frow">
+            <label class="flabel" for="f-phone">연락처</label>
+            <input class="finput" id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" />
+          </div>
+
+          <div class="frow">
+            <label class="flabel" for="f-addr1">주소</label>
+            <div class="addr-fields">
+              <input class="finput" id="f-addr1" name="addr1" type="text" autocomplete="street-address" placeholder="주소 (도로명·동·번지)" />
+              <input class="finput addr2" id="f-addr2" name="addr2" type="text" autocomplete="address-line2" placeholder="상세 주소 (동·호수)" />
+            </div>
+          </div>
+
+          <div class="frow">
+            <span class="flabel" id="job-label">직업</span>
+            <div class="fgroup" role="radiogroup" aria-labelledby="job-label">
+              <div class="choice-row">
+                <label class="choice"><input type="radio" name="job" value="회사원" /><span class="mark" aria-hidden="true"></span><span>회사원</span></label>
+                <label class="choice"><input type="radio" name="job" value="주부" /><span class="mark" aria-hidden="true"></span><span>주부</span></label>
+                <label class="choice"><input type="radio" name="job" value="학생" /><span class="mark" aria-hidden="true"></span><span>학생</span></label>
+                <label class="choice"><input type="radio" name="job" value="기타" /><span class="mark" aria-hidden="true"></span><span>기타</span></label>
+                <input class="finput inline-etc" id="f-job-etc" name="jobEtc" type="text" placeholder="직업 직접 입력" aria-label="기타 직업" hidden />
+              </div>
+            </div>
+          </div>
+
+          <hr class="rule" />
+
+          <div class="frow">
+            <span class="flabel" id="weekday-label">평일반</span>
+            <div class="fgroup" role="group" aria-labelledby="weekday-label">
+              <div class="choice-row" role="group" aria-label="평일반 요일 (복수 선택 가능)">
+                <label class="choice"><input type="checkbox" name="weekdayDay" value="월" /><span class="mark" aria-hidden="true"></span><span>월</span></label>
+                <label class="choice"><input type="checkbox" name="weekdayDay" value="화" /><span class="mark" aria-hidden="true"></span><span>화</span></label>
+                <label class="choice"><input type="checkbox" name="weekdayDay" value="수" /><span class="mark" aria-hidden="true"></span><span>수</span></label>
+                <label class="choice"><input type="checkbox" name="weekdayDay" value="목" /><span class="mark" aria-hidden="true"></span><span>목</span></label>
+                <label class="choice"><input type="checkbox" name="weekdayDay" value="금" /><span class="mark" aria-hidden="true"></span><span>금</span></label>
+              </div>
+              <div class="choice-row" role="radiogroup" aria-label="평일반 시간">
+                <label class="choice"><input type="radio" name="weekdayTime" value="10~12시" /><span class="mark" aria-hidden="true"></span><span>10~12시</span></label>
+                <label class="choice"><input type="radio" name="weekdayTime" value="13시반~15시반" /><span class="mark" aria-hidden="true"></span><span>13시반~15시반</span></label>
+                <label class="choice"><input type="radio" name="weekdayTime" value="16~18시" /><span class="mark" aria-hidden="true"></span><span>16~18시</span></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="frow">
+            <span class="flabel" id="evening-label">직장인반</span>
+            <div class="fgroup">
+              <div class="choice-row" role="radiogroup" aria-labelledby="evening-label">
+                <label class="choice"><input type="radio" name="evening" value="월(19~21시)" /><span class="mark" aria-hidden="true"></span><span>월(19~21시)</span></label>
+                <label class="choice"><input type="radio" name="evening" value="화(20~22시)" /><span class="mark" aria-hidden="true"></span><span>화(20~22시)</span></label>
+                <label class="choice"><input type="radio" name="evening" value="수(19~21시)" /><span class="mark" aria-hidden="true"></span><span>수(19~21시)</span></label>
+                <label class="choice"><input type="radio" name="evening" value="목(20~22시)" /><span class="mark" aria-hidden="true"></span><span>목(20~22시)</span></label>
+                <label class="choice"><input type="radio" name="evening" value="금(19~21시)" /><span class="mark" aria-hidden="true"></span><span>금(19~21시)</span></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="frow">
+            <span class="flabel" id="weekend-label">주말반</span>
+            <div class="fgroup" role="group" aria-labelledby="weekend-label">
+              <div class="choice-row" role="group" aria-label="주말반 요일 (복수 선택 가능)">
+                <label class="choice"><input type="checkbox" name="weekendDay" value="토" /><span class="mark" aria-hidden="true"></span><span>토</span></label>
+                <label class="choice"><input type="checkbox" name="weekendDay" value="일" /><span class="mark" aria-hidden="true"></span><span>일</span></label>
+              </div>
+              <div class="choice-row" role="radiogroup" aria-label="주말반 시간">
+                <label class="choice"><input type="radio" name="weekendTime" value="10~13시" /><span class="mark" aria-hidden="true"></span><span>10~13시</span></label>
+                <label class="choice"><input type="radio" name="weekendTime" value="14~17시" /><span class="mark" aria-hidden="true"></span><span>14~17시</span></label>
+              </div>
+            </div>
+          </div>
+
+          <hr class="rule" />
+
+          <div class="frow frow-message">
+            <label class="flabel" for="f-msg">메시지</label>
+            <textarea class="finput ftextarea" id="f-msg" name="message" rows="6" placeholder="궁금한 점이나 남기고 싶은 말씀을 적어 주세요"></textarea>
+          </div>
+        </div>
+
+        <div class="sheet-foot">
+          <span class="sheet-quote">꿈을 가지고 있고, 이루려 노력하는 마음이 따뜻한 사람들이 모여있는 곳</span>
+          <img class="sheet-logo-foot" src="images/logo_babi_doll_house_crop.png" alt="" width="690" height="594" />
+        </div>
+      </form>
+    </main>
+
+    <div class="after no-print">
+      <p>수강 문의 <a href="tel:010-9959-9693">010-9959-9693</a> · <a href="mailto:mun02@naver.com">mun02@naver.com</a></p>
+      <a class="btn btn-outline btn-sm" href="./">← 바비돌하우스 홈페이지로 돌아가기</a>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('applyForm');
+      const toast = document.getElementById('toast');
+      const jobEtc = document.getElementById('f-job-etc');
+      let toastTimer;
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+      }
+
+      function val(id) {
+        const el = document.getElementById(id);
+        return el ? el.value.trim() : '';
+      }
+
+      function checked(name) {
+        return Array.from(form.querySelectorAll('input[name="' + name + '"]:checked')).map(el => el.value);
+      }
+
+      form.querySelectorAll('input[name="job"]').forEach(radio => {
+        radio.addEventListener('change', () => {
+          const isEtc = checked('job')[0] === '기타';
+          jobEtc.hidden = !isEtc;
+          if (isEtc) jobEtc.focus();
+        });
+      });
+
+      function collect() {
+        const job = checked('job')[0] || '';
+        const jobText = (job === '기타' && val('f-job-etc')) ? '기타(' + val('f-job-etc') + ')' : job;
+        const weekday = [checked('weekdayDay').join('·'), checked('weekdayTime')[0] || ''].filter(Boolean).join(' / ');
+        const weekend = [checked('weekendDay').join('·'), checked('weekendTime')[0] || ''].filter(Boolean).join(' / ');
+        return {
+          '성명': val('f-name'),
+          '이메일': val('f-email'),
+          '연락처': val('f-phone'),
+          '주소': [val('f-addr1'), val('f-addr2')].filter(Boolean).join(' '),
+          '직업': jobText,
+          '평일반': weekday,
+          '직장인반': checked('evening')[0] || '',
+          '주말반': weekend,
+          '메시지': val('f-msg')
+        };
+      }
+
+      const FIELD_ORDER = ['성명', '이메일', '연락처', '주소', '직업', '평일반', '직장인반', '주말반', '메시지'];
+
+      function formatApplication() {
+        const d = collect();
+        const lines = ['[바비돌하우스 수강신청서]'];
+        FIELD_ORDER.forEach(key => {
+          if (key === '메시지') {
+            lines.push('메시지:');
+            lines.push(d[key] ? d[key].split('\n').map(line => '  ' + line).join('\n') : '  -');
+          } else {
+            lines.push(key + ': ' + (d[key] || '-'));
+          }
+        });
+        lines.push('');
+        lines.push('바비돌하우스 · 제주특별자치도 제주시 애월읍 하소로 449');
+        lines.push('010-9959-9693 · mun02@naver.com · https://ji891711-netizen.github.io/babidollhouse/');
+        return lines.join('\n');
+      }
+
+      async function copyToClipboard(text) {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+            return true;
+          }
+        } catch (e) { /* 아래 예비 방식으로 재시도 */ }
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-1000px';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          ta.remove();
+          return ok;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function syncForPrint() {
+        form.querySelectorAll('input[type="text"], input[type="email"], input[type="tel"]').forEach(el => {
+          el.setAttribute('value', el.value);
+        });
+        form.querySelectorAll('textarea').forEach(el => {
+          el.textContent = el.value;
+        });
+      }
+
+      document.getElementById('btnPrint').addEventListener('click', () => {
+        syncForPrint();
+        window.print();
+      });
+
+      document.getElementById('btnCopy').addEventListener('click', async () => {
+        const ok = await copyToClipboard(formatApplication());
+        showToast(ok
+          ? '작성 내용을 복사했어요. 이메일이나 문자에 붙여넣어 보내 주세요.'
+          : '복사에 실패했어요. 화면에서 길게 눌러 직접 복사해 주세요.');
+      });
+
+      document.getElementById('btnEmail').addEventListener('click', () => {
+        const name = val('f-name');
+        const subject = '[바비돌하우스 수강신청]' + (name ? ' ' + name : '');
+        window.location.href = 'mailto:mun02@naver.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(formatApplication());
+      });
+
+      document.getElementById('btnSms').addEventListener('click', () => {
+        window.location.href = 'sms:01099599693?body=' + encodeURIComponent(formatApplication());
+      });
+
+      window.addEventListener('beforeprint', syncForPrint);
+    })();
+  </script>
+</body>
+</html>

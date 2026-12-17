@@ -184,6 +184,14 @@
       color: #fff;
     }
 
+    a.nav-tab {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      color: var(--sage);
+      border-color: var(--sage);
+    }
+
     /* Hero */
     .hero {
       margin-top: 22px;
@@ -370,6 +378,28 @@
       margin: 0;
       font-size: 0.9rem;
       color: var(--muted);
+    }
+
+    .card p a {
+      color: var(--sage);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .card p a:hover {
+      text-decoration: underline;
+    }
+
+    .card .btn.card-btn {
+      margin-top: 14px;
+      width: 100%;
+      padding: 9px 14px;
+      font-size: 0.86rem;
+    }
+
+    .card .card-tel {
+      margin-top: 8px;
+      font-size: 0.86rem;
     }
 
     .card-badge {
@@ -707,6 +737,7 @@
         <button class="nav-tab" data-tab="gallery">작품·수상</button>
         <button class="nav-tab" data-tab="history">20년 연혁</button>
         <button class="nav-tab" data-tab="visit">한량애·오시는길</button>
+        <a class="nav-tab" href="application.html">📝 수강신청서</a>
       </nav>
     </header>
 
@@ -744,6 +775,8 @@
           <span class="card-badge">CLASS</span>
           <h3>수강 및 원데이 체험</h3>
           <p>초급 미니어처 액자·주방 세트부터 전문 과정까지, 손끝으로 작은 세상을 만드는 수업을 진행해 왔습니다.</p>
+          <a class="btn btn-primary card-btn" href="application.html">📝 수강신청서 작성하기</a>
+          <p class="card-tel">수강 문의 <a href="tel:010-9959-9693">010-9959-9693</a></p>
         </div>
         <div class="card">
           <span class="card-badge">ORDER</span>
@@ -761,41 +794,45 @@
     <section class="section" data-section="gallery">
       <div class="sec-head">
         <h2>작품 · 공모전 갤러리</h2>
-        <span class="sec-sub">대표 작품과 새로 정리한 공유 앨범 · 총 <span id="galleryTotal">95</span>점</span>
+        <span class="sec-sub">대표 작품과 새로 정리한 공유 앨범 · 총 <span id="galleryTotal">107</span>점</span>
       </div>
       <div class="gallery-filters" aria-label="갤러리 분류">
         <div class="filter-row" data-filter-group="cat">
           <span class="filter-label">분류</span>
-          <button class="filter-btn active" data-cat-filter="all">전체 <b>95</b></button>
+          <button class="filter-btn active" data-cat-filter="all">전체 <b>107</b></button>
           <button class="filter-btn" data-cat-filter="미니어처·돌하우스">미니어처·돌하우스 <b>57</b></button>
           <button class="filter-btn" data-cat-filter="자개·옻칠">자개·옻칠 <b>15</b></button>
           <button class="filter-btn" data-cat-filter="공예교실·활동">공예교실·활동 <b>9</b></button>
           <button class="filter-btn" data-cat-filter="과천로봇체험관">과천로봇체험관 <b>4</b></button>
-          <button class="filter-btn" data-cat-filter="수상·기록">수상·기록 <b>7</b></button>
+          <button class="filter-btn" data-cat-filter="수상·기록">수상·기록 <b>19</b></button>
           <button class="filter-btn" data-cat-filter="공방·간판">공방·간판 <b>3</b></button>
         </div>
         <div class="filter-row" data-filter-group="year">
           <span class="filter-label">연도</span>
-          <button class="filter-btn active" data-yr-filter="all">전체 <b>95</b></button>
-          <button class="filter-btn" data-yr-filter="2024">2024 <b>5</b></button>
-          <button class="filter-btn" data-yr-filter="2021">2021 <b>7</b></button>
-          <button class="filter-btn" data-yr-filter="2020">2020 <b>1</b></button>
+          <button class="filter-btn active" data-yr-filter="all">전체 <b>107</b></button>
+          <button class="filter-btn" data-yr-filter="2024">2024 <b>6</b></button>
+          <button class="filter-btn" data-yr-filter="2021">2021 <b>10</b></button>
+          <button class="filter-btn" data-yr-filter="2020">2020 <b>5</b></button>
           <button class="filter-btn" data-yr-filter="2015">2015 <b>4</b></button>
           <button class="filter-btn" data-yr-filter="2014">2014 <b>7</b></button>
           <button class="filter-btn" data-yr-filter="2013">2013 <b>8</b></button>
           <button class="filter-btn" data-yr-filter="2012">2012 <b>56</b></button>
-          <button class="filter-btn" data-yr-filter="pre2010">2009년 이전 <b>6</b></button>
+          <button class="filter-btn" data-yr-filter="pre2010">2009년 이전 <b>10</b></button>
         </div>
         <div class="gallery-status" id="galleryStatus">전체 95점</div>
       </div>
       <div class="gallery-grid">
-        <div class="photo-card" data-cat="수상·기록" data-year="2024" data-full="images/award_feeling_of_life_full.jpg" data-cap="2024 제54회 대한민국공예품대전(제주) 장려상 수상작 「삶의 느림」 (정지연 작가 · 목재, 삼베, 옻칠, 교칠 기법)">
-          <div class="photo-box"><img src="images/award_feeling_of_life_crop.jpg" alt="2024 장려상 수상작 삶의 느림" loading="lazy" decoding="async" /></div>
+        <div class="photo-card" data-cat="수상·기록" data-year="2024" data-full="images/work_2024_slowlife_doryeok.jpg" data-cap="2024 제54회 대한민국공예품대전 제주지역예선 장려상 수상작 「삶의 느림」 — 정지연·최문영 · 제JBA2024-082호 (목재, 삼베, 옻칠, 교칠 기법) · 《제54회 대한민국공예품대전 수상작품집》 수록면">
+          <div class="photo-box"><img src="images/work_2024_slowlife_doryeok.jpg" alt="2024 장려상 수상작 삶의 느림" loading="lazy" decoding="async" /></div>
           <div class="photo-info"><div class="photo-title">삶의 느림 (목칠 서랍장)</div><div class="photo-year">2024 공모전 장려상</div></div>
         </div>
-        <div class="photo-card" data-cat="수상·기록" data-year="2024" data-full="images/award_feeling_of_life_full.jpg" data-cap="「삶의 느림」 디테일 — 생옻칠, 전면 베싸기 및 사포 작업 후 교칠 기법 마무리">
-          <div class="photo-box"><img src="images/award_feeling_of_life_2.jpg" alt="삶의 느림 디테일 컷" loading="lazy" decoding="async" /></div>
+        <div class="photo-card" data-cat="수상·기록" data-year="2024" data-full="images/work_2024_slowlife_detail.jpg" data-cap="「삶의 느림」 디테일 — 생옻칠, 전면 베싸기 및 사포 작업 후 교칠 기법 마무리 (《제54회 대한민국공예품대전 수상작품집》)">
+          <div class="photo-box"><img src="images/work_2024_slowlife_detail.jpg" alt="삶의 느림 디테일 컷" loading="lazy" decoding="async" /></div>
           <div class="photo-info"><div class="photo-title">삶의 느림 (디테일)</div><div class="photo-year">교칠 기법 · 옻칠</div></div>
+        </div>
+        <div class="photo-card" data-cat="수상·기록" data-year="2024" data-full="images/award_2024_jeju_encouragement.jpg" data-cap="제54회 대한민국공예품대전 제주지역예선 장려상 상장과 상금 300,000원 — 정지연·최문영 · 제JBA2024-082호 (2024.07.31)">
+          <div class="photo-box fit"><img src="images/award_2024_jeju_encouragement.jpg" alt="제54회 대한민국공예품대전 제주지역예선 장려상 상장" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">2024 대한민국공예품대전 제주 장려상 상장</div><div class="photo-year">2024.07.31</div><div class="photo-cat">수상·기록</div></div>
         </div>
         <div class="photo-card" data-cat="자개·옻칠" data-year="" data-full="images/work_mother_of_pearl.jpg" data-cap="나전칠기 자개 프레임과 검은 옻칠 앤틱 화장대 미니어처 액자">
           <div class="photo-box"><img src="images/work_mother_of_pearl.jpg" alt="나전칠기 화장대 액자" loading="lazy" decoding="async" /></div>
@@ -825,9 +862,37 @@
           <div class="photo-box"><img src="images/work3.jpg" alt="미니어처 작품 3" loading="lazy" decoding="async" /></div>
           <div class="photo-info"><div class="photo-title">주방 세트 미니어처</div><div class="photo-year">2015 공방 작품</div></div>
         </div>
-        <div class="photo-card" data-cat="수상·기록" data-year="2021" data-full="images/award_2021.jpg" data-cap="제51회 제주특별자치도 공예품 공모전 상장 (제70호)">
-          <div class="photo-box"><img src="images/award_2021.jpg" alt="제51회 제주 공예품 공모전 상장" loading="lazy" decoding="async" /></div>
-          <div class="photo-info"><div class="photo-title">제주 공예품 공모전 상장</div><div class="photo-year">2021.07 수상</div></div>
+        <div class="photo-card" data-cat="수상·기록" data-year="2021" data-full="images/award_2021_jeju_special_jung.jpg" data-cap="제51회 제주특별자치도 공예품 공모대전 특선 상장 — 정지연 · 제70호 (2021.07.25)">
+          <div class="photo-box fit"><img src="images/award_2021_jeju_special_jung.jpg" alt="제51회 제주특별자치도 공예품 공모대전 특선 상장 (정지연)" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">제51회 공예품 공모대전 특선 상장 (정지연)</div><div class="photo-year">2021.07.25 · 제70호</div></div>
+        </div>
+        <div class="photo-card" data-cat="수상·기록" data-year="2021" data-full="images/award_2021_jeju_encouragement_choi.jpg" data-cap="제51회 제주특별자치도 공예품 공모대전 장려상 상장 — 최문영 · 제66호 (2021.07.25)">
+          <div class="photo-box fit"><img src="images/award_2021_jeju_encouragement_choi.jpg" alt="제51회 제주특별자치도 공예품 공모대전 장려상 상장 (최문영)" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">제51회 공예품 공모대전 장려상 상장 (최문영)</div><div class="photo-year">2021.07.25 · 제66호</div></div>
+        </div>
+        <div class="photo-card" data-cat="수상·기록" data-year="2021" data-full="images/work_2021_aryeonham.jpg" data-cap="2021 제51회 제주특별자치도 공예품 공모대전 특선 수상작 「아련함」 — 정지연 (제70호) · 놋쇠·자개 조명 · 《제51회 제주특별자치도 공예품 공모대전 수상작》 도록 수록면">
+          <div class="photo-box fit"><img src="images/work_2021_aryeonham.jpg" alt="2021 특선 수상작 아련함 (정지연)" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">아련함 (놋쇠·자개 조명)</div><div class="photo-year">2021 특선 · 정지연</div><div class="photo-cat">수상·기록</div></div>
+        </div>
+        <div class="photo-card" data-cat="수상·기록" data-year="2021" data-full="images/work_2021_sosohan.jpg" data-cap="2021 제51회 제주특별자치도 공예품 공모대전 장려상 수상작 「소소한 ·」 — 최문영 (제66호) · 자개·옻칠 쟁반 세트 · 《제51회 제주특별자치도 공예품 공모대전 수상작》 도록 수록면">
+          <div class="photo-box"><img src="images/work_2021_sosohan.jpg" alt="2021 장려상 수상작 소소한 (최문영)" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">소소한 · (자개·옻칠 쟁반)</div><div class="photo-year">2021 장려상 · 최문영</div><div class="photo-cat">수상·기록</div></div>
+        </div>
+        <div class="photo-card" data-cat="수상·기록" data-year="2007" data-full="images/award_2007_seoul_craft_selected.jpg" data-cap="2007 서울공예상공모전 입선 상장 — 정지연 · 제746호 (2007.07.26 · 서울특별시장)">
+          <div class="photo-box fit"><img src="images/award_2007_seoul_craft_selected.jpg" alt="2007 서울공예상공모전 입선 상장 (정지연)" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">2007 서울공예상공모전 입선 상장</div><div class="photo-year">2007.07.26 · 제746호</div></div>
+        </div>
+        <div class="photo-card" data-cat="수상·기록" data-year="2007" data-full="images/award_2007_handicraft_special.jpg" data-cap="제9회 한국수공예작품공모대전 특선 상장 — 정지연 · 제07-011호 (2007.06.01)">
+          <div class="photo-box fit"><img src="images/award_2007_handicraft_special.jpg" alt="제9회 한국수공예작품공모대전 특선 상장 (정지연)" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">제9회 한국수공예작품공모대전 특선 상장</div><div class="photo-year">2007.06.01 · 제07-011호</div></div>
+        </div>
+        <div class="photo-card" data-cat="수상·기록" data-year="2008" data-full="images/award_2008_gn_env_special_jung.jpg" data-cap="제2회 경상남도 환경미술대전 공예 부문 특선 상장 — 정지연 · 제08-168호 (2008.05.17)">
+          <div class="photo-box fit"><img src="images/award_2008_gn_env_special_jung.jpg" alt="제2회 경상남도 환경미술대전 공예 부문 특선 상장 (정지연)" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">경상남도 환경미술대전 특선 상장 (정지연)</div><div class="photo-year">2008.05.17 · 제08-168호</div></div>
+        </div>
+        <div class="photo-card" data-cat="수상·기록" data-year="2008" data-full="images/award_2008_gn_env_selected_choi.jpg" data-cap="제2회 경상남도 환경미술대전 공예 부문 입선 상장 — 최문영 · 제08-281호 (2008.05.17)">
+          <div class="photo-box fit"><img src="images/award_2008_gn_env_selected_choi.jpg" alt="제2회 경상남도 환경미술대전 공예 부문 입선 상장 (최문영)" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">경상남도 환경미술대전 입선 상장 (최문영)</div><div class="photo-year">2008.05.17 · 제08-281호</div></div>
         </div>
         <div class="photo-card" data-cat="수상·기록" data-year="2007" data-full="images/book_2007.jpg" data-cap="2007 서울공예상공모전 수상제품 편람">
           <div class="photo-box"><img src="images/book_2007.jpg" alt="2007 서울공예상공모전 도록" loading="lazy" decoding="async" /></div>
@@ -841,9 +906,25 @@
           <div class="photo-box"><img src="images/laneige_2009.jpg" alt="라네즈 미니어처" loading="lazy" decoding="async" /></div>
           <div class="photo-info"><div class="photo-title">라네즈 출시 기념 제작</div><div class="photo-year">2009.10</div></div>
         </div>
-        <div class="photo-card" data-cat="수상·기록" data-year="2020" data-full="images/poster_2020.jpg" data-cap="제50회 제주특별자치도 공예품대전 포스터 — 2020.07 동상 수상">
-          <div class="photo-box"><img src="images/poster_2020.jpg" alt="제50회 제주 공예품대전 포스터" loading="lazy" decoding="async" /></div>
-          <div class="photo-info"><div class="photo-title">제50회 제주 공예품대전 포스터</div><div class="photo-year">2020.07 동상 수상</div></div>
+        <div class="photo-card" data-cat="수상·기록" data-year="2020" data-full="images/poster_2020.jpg" data-cap="제50회 제주특별자치도 공예품 공모대전 포스터 — 2020.07.21~07.25 제주갓전시관 기획전시실">
+          <div class="photo-box"><img src="images/poster_2020.jpg" alt="제50회 제주 공예품 공모대전 포스터" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">제50회 제주 공예품 공모대전 포스터</div><div class="photo-year">2020.07</div></div>
+        </div>
+        <div class="photo-card" data-cat="수상·기록" data-year="2020" data-full="images/award_2020_jeju_dongsang_jung.jpg" data-cap="제50회 제주특별자치도 공예품 공모대전 동상 상장 — 정지연 · 제174호 (2020.07.24)">
+          <div class="photo-box fit"><img src="images/award_2020_jeju_dongsang_jung.jpg" alt="제50회 제주특별자치도 공예품 공모대전 동상 상장 (정지연)" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">제50회 공예품 공모대전 동상 상장 (정지연)</div><div class="photo-year">2020.07.24 · 제174호</div></div>
+        </div>
+        <div class="photo-card" data-cat="수상·기록" data-year="2020" data-full="images/award_2020_jeju_selected_choi.jpg" data-cap="제50회 제주특별자치도 공예품 공모대전 입선 상장 — 최문영 · 제55호 (2020.07.24)">
+          <div class="photo-box fit"><img src="images/award_2020_jeju_selected_choi.jpg" alt="제50회 제주특별자치도 공예품 공모대전 입선 상장 (최문영)" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">제50회 공예품 공모대전 입선 상장 (최문영)</div><div class="photo-year">2020.07.24 · 제55호</div></div>
+        </div>
+        <div class="photo-card" data-cat="수상·기록" data-year="2020" data-full="images/work_2020_geurium.jpg" data-cap="2020 제50회 제주특별자치도 공예품 공모대전 동상 수상작 「그리움」 — 정지연 (제174호) · 자개·옻칠 상자 세트 · 《제50회 제주특별자치도 공예품 공모대전 수상작품집》 도록 수록면">
+          <div class="photo-box"><img src="images/work_2020_geurium.jpg" alt="2020 동상 수상작 그리움 (정지연)" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">그리움 (자개·옻칠 상자)</div><div class="photo-year">2020 동상 · 정지연</div><div class="photo-cat">수상·기록</div></div>
+        </div>
+        <div class="photo-card" data-cat="수상·기록" data-year="2020" data-full="images/work_2020_gopung.jpg" data-cap="2020 제50회 제주특별자치도 공예품 공모대전 입선 수상작 「고풍」 — 최문영 (제55호) · 미니어처 진열장 세트 · 《제50회 제주특별자치도 공예품 공모대전 수상작품집》 도록 수록면">
+          <div class="photo-box fit"><img src="images/work_2020_gopung.jpg" alt="2020 입선 수상작 고풍 (최문영)" loading="lazy" decoding="async" /></div>
+          <div class="photo-info"><div class="photo-title">고풍 (미니어처 진열장)</div><div class="photo-year">2020 입선 · 최문영</div><div class="photo-cat">수상·기록</div></div>
         </div>
         <div class="photo-card" data-cat="미니어처·돌하우스" data-year="2015" data-full="images/work4.jpg" data-cap="미니어처 소품·가구 제작">
           <div class="photo-box"><img src="images/work4.jpg" alt="미니어처 작품 4" loading="lazy" decoding="async" /></div>
@@ -1203,8 +1284,8 @@
         <div class="tl-item" data-era="peak">
           <div class="tl-year">2007 · 대한민국 공예 공모전 휩쓴 해</div>
           <ul class="tl-list">
-            <li>〈제9회 한국수공예작품 공모전〉 <strong>특선</strong> 수상</li>
-            <li>〈2007 서울 공예상 공모전〉 · 〈전국 공예상 공모전〉 <strong>입선</strong></li>
+            <li>〈제9회 한국수공예작품공모대전〉 <strong>특선</strong> — 정지연 · 제07-011호 (2007.06.01)</li>
+            <li>〈2007 서울공예상공모전〉 <strong>입선</strong> — 정지연 · 제746호 (2007.07.26) · 〈전국 공예상 공모전〉 입선</li>
             <li>〈제37회 전국 공예품 대전〉 입선(출품작 「그냥… 그런」) 및 수상작 전시</li>
             <li>청와대 '효자동사랑방' 기념품관 상품 입점 · 코엑스 서울기프트쇼 부스 참가</li>
           </ul>
@@ -1212,6 +1293,7 @@
         <div class="tl-item" data-era="peak">
           <div class="tl-year">2008 – 2012 · 방송 · 기업 · 전시관 모형 제작</div>
           <ul class="tl-list">
+            <li>2008 제2회 경상남도 환경미술대전 공예 부문 <strong>특선</strong> — 정지연 · 제08-168호 · <strong>입선</strong> — 최문영 · 제08-281호 (2008.05.17)</li>
             <li>2008 나전칠기 자개 라인·수업 개설 · 수안보 온천축제 · 유방암 핑크 조명 행사 미니등</li>
             <li>2009 SBS 〈박수홍의 기분좋은 작전〉 미니어처 제작 · 라네즈 슬림팩 기념 챔버 제작</li>
             <li>2010–2011 제주 메이즈랜드 모형 제작</li>
@@ -1223,9 +1305,9 @@
         <div class="tl-item" data-era="jeju">
           <div class="tl-year">2013 – 현재 · 제주 한량애와 함께</div>
           <ul class="tl-list">
-            <li>2020 〈제50회 제주특별자치도 공예품대전〉 <strong>동상</strong> 수상</li>
-            <li>2021 〈제51회 제주특별자치도 공예품 공모전〉 <strong>특선</strong> 수상</li>
-            <li>2024 〈제54회 대한민국공예품대전〉 제주 목칠분야 <strong>장려상</strong> 수상 (출품작 「삶의 느림」 · 옻칠 교칠 기법 목가구)</li>
+            <li>2020 〈제50회 제주특별자치도 공예품 공모대전〉 <strong>동상</strong> — 정지연 「그리움」 · 제174호 · 입선 — 최문영 「고풍」 · 제55호 (2020.07.24)</li>
+            <li>2021 〈제51회 제주특별자치도 공예품 공모대전〉 <strong>특선</strong> — 정지연 「아련함」 · 제70호 · 장려상 — 최문영 「소소한 ·」 · 제66호 (2021.07.25)</li>
+            <li>2024 〈제54회 대한민국공예품대전〉 제주지역예선 <strong>장려상</strong> — 정지연·최문영 「삶의 느림」 · 제JBA2024-082호 (2024.07.31 · 옻칠 교칠 기법 목가구)</li>
             <li>현재 제주 애월 <strong>한량애카페</strong>와 바비돌하우스 미니어처 공방 운영</li>
           </ul>
         </div>
@@ -1262,17 +1344,21 @@
           <div class="fact-row"><span class="fact-label">대표</span><span>정지연 · 최문영</span></div>
           <div class="fact-row"><span class="fact-label">카페 주소</span><span>제주특별자치도 제주시 애월읍 하소로 449 (장전리 634-1) · 매일 08:30–21:00</span></div>
           <div class="fact-row"><span class="fact-label">펜션 주소</span><span>제주특별자치도 제주시 애월읍 중산간서로 5692-1 · 한량애 독채펜션·풀빌라</span></div>
-          <div class="fact-row"><span class="fact-label">전화</span><span><a href="tel:064-900-3313" style="color:var(--sage); font-weight:600; text-decoration:none;">064-900-3313</a></span></div>
+          <div class="fact-row"><span class="fact-label">전화</span><span><a href="tel:064-900-3313" style="color:var(--sage); font-weight:600; text-decoration:none;">064-900-3313</a> <span style="color:var(--muted); font-size:0.84rem;">(한량애카페)</span></span></div>
+          <div class="fact-row"><span class="fact-label">수강 문의</span><span><a href="tel:010-9959-9693" style="color:var(--sage); font-weight:600; text-decoration:none;">010-9959-9693</a> <span style="color:var(--muted); font-size:0.84rem;">(바비돌하우스)</span></span></div>
+          <div class="fact-row"><span class="fact-label">이메일</span><span><a href="mailto:mun02@naver.com" style="color:var(--sage); font-weight:600; text-decoration:none;">mun02@naver.com</a></span></div>
           <div class="fact-row"><span class="fact-label">블로그</span><span><a href="https://blog.naver.com/ji8917" style="color:var(--sage); font-weight:600; text-decoration:none;">blog.naver.com/ji8917</a></span></div>
         </div>
         <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
           <div>
             <span class="card-badge">CONTACT</span>
             <h3>작품 주문 · 체험 문의</h3>
-            <p>미니어처 주문제작과 원데이 체험, 한량애카페·펜션 이용 문의는 전화나 네이버 블로그로 연락 주세요.</p>
+            <p>미니어처 주문제작·원데이 체험·수강 문의는 <a href="tel:010-9959-9693">010-9959-9693</a>으로, 한량애카페·펜션 이용 문의는 <a href="tel:064-900-3313">064-900-3313</a>으로 연락 주세요.</p>
           </div>
           <div style="display:flex; flex-direction:column; gap:8px;">
-            <a class="btn btn-primary" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%20%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EC%95%A0%EC%9B%94%EC%9D%8D%20%ED%95%98%EC%86%8C%EB%A1%9C%20449">🗺️ 지도 앱으로 길찾기</a>
+            <a class="btn btn-primary" href="application.html">📝 수강신청서 작성하기</a>
+            <a class="btn btn-outline" href="tel:010-9959-9693">📞 수강 문의 010-9959-9693</a>
+            <a class="btn btn-outline" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%20%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EC%95%A0%EC%9B%94%EC%9D%8D%20%ED%95%98%EC%86%8C%EB%A1%9C%20449">🗺️ 지도 앱으로 길찾기</a>
             <a class="btn btn-outline" href="https://blog.naver.com/ji8917">📝 네이버 블로그 보기</a>
           </div>
         </div>
@@ -1281,6 +1367,7 @@
 
     <footer class="footer">
       BABI DOLL HOUSE · 대표 정지연 · 최문영 · 제주특별자치도 제주시 애월읍 하소로 449<br />
+      카페·펜션 064-900-3313 · 수강 문의 010-9959-9693 · <a href="application.html" style="color:var(--sage); font-weight:600; text-decoration:none;">수강신청서</a><br />
       Since 2006 · All rights reserved.
     </footer>
   </div>
@@ -1294,7 +1381,7 @@
   </div>
 
   <script>
-    const tabs = document.querySelectorAll('.nav-tab');
+    const tabs = document.querySelectorAll('.nav-tabs button.nav-tab');
     const sections = document.querySelectorAll('.section');
     const tabMap = {
       all: ['programs', 'gallery', 'history', 'archive', 'visit'],
@@ -1355,13 +1442,32 @@
       if (gTotal) gTotal.textContent = gCards.length;
       let activeCat = 'all';
       let activeYr = 'all';
+      function matchesYear(card, filter) {
+        const yr = parseInt(card.dataset.year || '0', 10);
+        if (filter === 'all') return true;
+        if (filter === 'pre2010') return yr > 0 && yr <= 2010;
+        return String(yr) === filter;
+      }
+      function countForCat(cat) {
+        return cat === 'all' ? gCards.length : gCards.filter(c => (c.dataset.cat || '') === cat).length;
+      }
+      function countForYear(filter) {
+        return gCards.filter(c => matchesYear(c, filter)).length;
+      }
+      catBtns.forEach(btn => {
+        const b = btn.querySelector('b');
+        if (b) b.textContent = countForCat(btn.dataset.catFilter);
+      });
+      yrBtns.forEach(btn => {
+        const b = btn.querySelector('b');
+        if (b) b.textContent = countForYear(btn.dataset.yrFilter);
+      });
       function applyGalleryFilter() {
         let shown = 0;
         gCards.forEach(card => {
           const cat = card.dataset.cat || '';
-          const yr = parseInt(card.dataset.year || '0', 10);
           const okCat = activeCat === 'all' || cat === activeCat;
-          const okYr = activeYr === 'all' || (activeYr === 'pre2010' ? (yr > 0 && yr <= 2010) : String(yr) === activeYr);
+          const okYr = matchesYear(card, activeYr);
           const ok = okCat && okYr;
           card.classList.toggle('hidden', !ok);
           if (ok) shown++;
